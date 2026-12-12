@@ -373,7 +373,7 @@ npm run dev
 
 ### Method 3: Executing Live Traffic Simulations
 
-**Via Dashboard:** Click any of the three buttons in the top-right toolbar (`Brute-Force`, `Credential Spray`, or `Benign Session`).
+**Via Dashboard:** Click any of the four buttons in the top-right toolbar (`Brute-Force`, `Credential Spray`, `Benign Session`, or `DDoS Replay`).
 
 **Via Terminal:**
 ```bash
@@ -387,7 +387,10 @@ python scripts/simulate_attack.py --mode spray
 
 # 3. Legitimate Benign Sysadmin Session (root:password + 6 commands)
 python scripts/simulate_attack.py --mode benign
+
 ```
+
+**DDoS Replay** runs from the dashboard toolbar. The API streams 30 synthetic failed-login events from 10 fictional sources, one every half-second. Watch the telemetry feed, session score, chart and alert count update with each event. The chart records the current session's score at each step. The last frame stays visible until you select **Return to live** or start another toolbar scenario. The replay uses the same session scoring code as the live pipeline and keeps its data in memory.
 
 ---
 

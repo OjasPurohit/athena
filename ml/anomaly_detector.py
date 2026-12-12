@@ -224,11 +224,12 @@ class AthenaSessionPipeline:
     Orchestrates session data aggregation from Cowrie raw logs, executes
     rule + ML anomaly detection, and writes results back into Elasticsearch.
     """
-    def __init__(self, es_client: Elasticsearch):
+    def __init__(self, es_client: Optional[Elasticsearch]):
         self.es = es_client
         self.rule_filter = RulePrefilter()
         self.ml_detector = MLIsolationForestDetector()
-        self._ensure_indices_exist()
+        if es_client is not None:
+            self._ensure_indices_exist()
 
     def _ensure_indices_exist(self):
         """Creates target Elasticsearch index mappings for structured Athena sessions & alerts."""
@@ -399,6 +400,44 @@ class AthenaSessionPipeline:
 
         return compiled_sessions
 
+    def score_session(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        # Always compute the continuous Tier-2 Isolation Forest score
+        ml_flagged, ml_score, ml_risk = self.ml_detector.score_session(data)
+
+        # Evaluate Tier-1 Rule Pre-Filter
+        rule_flagged, rule_reason, rule_risk = self.rule_filter.evaluate(data)
+
+        if rule_flagged:
+            is_anomaly = True
+            anomaly_score = round(max(ml_score, 0.85), 4)
+            detection_method = "RULE_PREFILTER"
+            flag_reason = rule_reason
+            risk_level = rule_risk
+        else:
+            is_anomaly = ml_flagged
+            anomaly_score = round(ml_score, 4)
+            if ml_flagged:
+                detection_method = "ISOLATION_FOREST"
+                flag_reason = (
+                    f"ML Isolation Forest Anomaly (Score: {anomaly_score:.3f} | "
+                    f"{data['failed_login_count']} failed logins, {data['login_attempts_per_min']:.1f}/min)"
+                )
+                risk_level = ml_risk
+            else:
+                detection_method = "BENIGN"
+                flag_reason = f"Nominal Sysadmin Baseline ({data['command_count']} commands executed, score {anomaly_score:.3f})"
+                risk_level = "LOW"
+
+        return {
+            **data,
+            "is_anomaly": is_anomaly,
+            "anomaly_score": anomaly_score,
+            "detection_method": detection_method,
+            "flag_reason": flag_reason,
+            "risk_level": risk_level,
+            "evaluated_at": data.get("end_time") or datetime.now(timezone.utc).isoformat()
+        }
+
     def evaluate_and_index_sessions(self) -> int:
         """
         Fetches events, aggregates sessions, runs dual-tier detection,
@@ -414,53 +453,16 @@ class AthenaSessionPipeline:
 
         docs_to_index = []
         alerts_to_index = []
-        current_time_iso = datetime.now(timezone.utc).isoformat()
 
         for sess_id, data in sessions_dict.items():
-            # Always compute the continuous Tier-2 Isolation Forest score
-            ml_flagged, ml_score, ml_risk = self.ml_detector.score_session(data)
-
-            # Evaluate Tier-1 Rule Pre-Filter
-            rule_flagged, rule_reason, rule_risk = self.rule_filter.evaluate(data)
-
-            if rule_flagged:
-                is_anomaly = True
-                anomaly_score = round(max(ml_score, 0.85), 4)
-                detection_method = "RULE_PREFILTER"
-                flag_reason = rule_reason
-                risk_level = rule_risk
-            else:
-                is_anomaly = ml_flagged
-                anomaly_score = round(ml_score, 4)
-                if ml_flagged:
-                    detection_method = "ISOLATION_FOREST"
-                    flag_reason = (
-                        f"ML Isolation Forest Anomaly (Score: {anomaly_score:.3f} | "
-                        f"{data['failed_login_count']} failed logins, {data['login_attempts_per_min']:.1f}/min)"
-                    )
-                    risk_level = ml_risk
-                else:
-                    detection_method = "BENIGN"
-                    flag_reason = f"Nominal Sysadmin Baseline ({data['command_count']} commands executed, score {anomaly_score:.3f})"
-                    risk_level = "LOW"
-
-            enriched_doc = {
-                **data,
-                "is_anomaly": is_anomaly,
-                "anomaly_score": anomaly_score,
-                "detection_method": detection_method,
-                "flag_reason": flag_reason,
-                "risk_level": risk_level,
-                "evaluated_at": data.get("end_time", current_time_iso)
-            }
-
+            enriched_doc = self.score_session(data)
             docs_to_index.append({
                 "_index": SESSIONS_INDEX,
                 "_id": sess_id,
                 "_source": enriched_doc
             })
 
-            if is_anomaly:
+            if enriched_doc["is_anomaly"]:
                 alerts_to_index.append({
                     "_index": ALERTS_INDEX,
                     "_id": f"alert-{sess_id}",

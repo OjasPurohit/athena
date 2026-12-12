@@ -10,13 +10,13 @@ import {
   ReferenceLine,
 } from "recharts";
 
-export function TimelineChart({ sessions = [] }) {
+export function TimelineChart({ sessions = [], timeField = "start_time" }) {
   const data = React.useMemo(() => {
     if (!sessions || sessions.length === 0) return [];
     return [...sessions]
-      .sort((a, b) => new Date(a.start_time) - new Date(b.start_time))
+      .sort((a, b) => new Date(a[timeField]) - new Date(b[timeField]))
       .map((s, index) => {
-        const d = s.start_time ? new Date(s.start_time) : new Date();
+        const d = s[timeField] ? new Date(s[timeField]) : new Date();
         const timeLabel = d.toLocaleTimeString("en-GB", {
           hour: "2-digit",
           minute: "2-digit",
@@ -34,7 +34,7 @@ export function TimelineChart({ sessions = [] }) {
           method: s.detection_method || "ML",
         };
       });
-  }, [sessions]);
+  }, [sessions, timeField]);
 
   if (data.length === 0) {
     return (
@@ -135,6 +135,7 @@ export function TimelineChart({ sessions = [] }) {
           />
           <Area
             type="monotone"
+            isAnimationActive={timeField === "end_time" ? false : undefined}
             dataKey="score"
             stroke="#B8965A"
             strokeWidth={1.5}

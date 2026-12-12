@@ -138,3 +138,21 @@ body {
   stroke-dasharray: 4 4;
   opacity: 0.4;
 }
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  header,
+  footer,
+  .print\\:hidden {
+    display: none !important;
+  }
+
+  #athena-presentation-summary {
+    border: none;
+    page-break-inside: avoid;
+  }
+}
