@@ -24,7 +24,7 @@ export function EventPulse({ events = [] }) {
   });
 
   return (
-    <section aria-label="Recent feed activity" className="flex flex-1 flex-col justify-center gap-2 border border-border-subtle bg-gradient-to-r from-surface-elevated to-surface px-4 py-3">
+    <section aria-label="Recent feed activity" className="soc-pulse flex flex-1 flex-col justify-center gap-2 border border-border-subtle bg-gradient-to-r from-surface-elevated to-surface px-4 py-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-sm font-medium text-ivory">
           <Activity size={16} className="text-brass-light" /> Event pulse

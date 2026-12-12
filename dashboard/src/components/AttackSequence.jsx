@@ -24,7 +24,7 @@ export function AttackSequence({ events, session, replay }) {
   }
   const visible = steps.slice(-3);
   return (
-    <section aria-label="Attack sequence" className="mt-auto border border-border-subtle bg-surface px-4 py-3">
+    <section aria-label="Attack sequence" className="soc-sequence mt-auto border border-border-subtle bg-surface px-4 py-3">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="font-serif text-lg text-ivory">Attack sequence</h3>
         <span className="text-xs text-slate-text">{replay ? "Synthetic replay" : "Latest session"}</span>

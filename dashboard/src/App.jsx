@@ -142,7 +142,7 @@ export default function App() {
       : state.stats.max_anomaly_score || 0;
 
   return (
-    <div className="min-h-screen bg-canvas text-ivory flex flex-col selection:bg-brass-dim selection:text-ivory">
+    <div className="soc-shell min-h-screen bg-canvas text-ivory flex flex-col selection:bg-brass-dim selection:text-ivory">
       <header className="border-b border-border-subtle bg-surface px-6 h-13 flex items-center justify-between gap-4 print:hidden">
         <div className="flex items-center space-x-3 min-w-0">
           <span className="font-serif text-lg font-medium tracking-wide text-ivory shrink-0">
@@ -204,7 +204,7 @@ export default function App() {
       <main className="flex-1 p-5 space-y-4 max-w-[1800px] w-full mx-auto">
         <StatsBar stats={state.stats} />
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <div className="soc-layout grid grid-cols-1 xl:grid-cols-12 gap-4">
           <div className="xl:col-span-4 flex min-w-0 flex-col gap-4">
             <ThreatStatus
               session={latestSession}
@@ -230,7 +230,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="xl:col-span-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="soc-data xl:col-span-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-span-7 flex flex-col space-y-4">
               <Panel
                 title="Honeypot Telemetry"
@@ -241,7 +241,7 @@ export default function App() {
                     {(state.stats.total_raw_events || 0).toLocaleString()} total
                   </span>
                 }
-                className="h-[340px] grow"
+                className="soc-telemetry h-[340px] grow"
               >
                 <LiveFeed events={state.feed} />
               </Panel>
@@ -254,7 +254,7 @@ export default function App() {
                     threshold 0.50
                   </span>
                 }
-                className="h-[230px] grow"
+                className="soc-chart h-[230px] grow"
               >
                 <TimelineChart sessions={replay ? replay.history : state.sessions} timeField={replay ? "end_time" : "start_time"} />
               </Panel>
@@ -270,7 +270,7 @@ export default function App() {
                       : "isolation-forest"}
                   </span>
                 }
-                className="shrink-0"
+                className="soc-gauge shrink-0"
               >
                 <AnomalyGauge score={gaugeScore} latestSession={latestSession} />
               </Panel>
@@ -282,7 +282,7 @@ export default function App() {
                     {state.alerts.length} recorded
                   </span>
                 }
-                className="h-[300px] grow"
+                className="soc-incidents h-[300px] grow"
               >
                 <AlertStream alerts={state.alerts} />
               </Panel>

@@ -10,7 +10,7 @@ export function Panel({
 }) {
   return (
     <div
-      className={`bg-surface border border-border-subtle flex flex-col overflow-hidden ${className}`}
+      className={`soc-panel bg-surface border border-border-subtle flex flex-col overflow-hidden ${className}`}
     >
       <div className="px-4 py-2.5 border-b border-border-subtle flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5">

@@ -19,7 +19,7 @@ export function ThreatStatus({ session, replay, available, sourceCount, eventCou
   const [label, reason] = scored ? verdictEvidence(session, replay, sourceCount, eventCount, elapsed)
     : [available ? "Waiting for a scored session" : "Telemetry unavailable", null];
   return (
-    <section aria-label="Threat status" className="overflow-hidden border border-border-subtle bg-surface" style={{ "--verdict": accent }}>
+    <section aria-label="Threat status" className="soc-verdict overflow-hidden border border-border-subtle bg-surface" style={{ "--verdict": accent }}>
       <div className="border-t-2 border-t-[var(--verdict)] px-5 py-6 sm:px-6"
         style={{ background: "linear-gradient(115deg, color-mix(in srgb, var(--verdict) 12%, transparent), transparent 80%)" }}>
         <div className="flex items-center gap-3">

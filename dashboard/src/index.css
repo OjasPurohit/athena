@@ -147,7 +147,7 @@ body {
 
   header,
   footer,
-  .print\\:hidden {
+  .print\:hidden {
     display: none !important;
   }
 
@@ -155,4 +155,68 @@ body {
     border: none;
     page-break-inside: avoid;
   }
+}
+
+/* Keep long feeds inside their panels on laptop and desktop displays. */
+@media screen and (min-width: 1024px) and (min-height: 560px) {
+  .soc-shell { height: 100dvh; min-height: 0; --gap: clamp(6px, 1vh, 14px); }
+  .soc-shell > header { height: clamp(34px, 5vh, 52px); padding-inline: 14px; }
+  .soc-shell > div > div { padding-block: 4px; }
+  .soc-shell > footer { display: none; }
+  .soc-shell > main {
+    padding: var(--gap); min-height: 0; display: grid;
+    grid-template-rows: auto minmax(0, 1fr); gap: var(--gap);
+  }
+  .soc-metrics { margin: 0; }
+  .soc-metrics > div { padding: 5px 12px; }
+  .soc-metrics > div > div:nth-child(2) { margin: 0; }
+  .soc-metrics .text-2xl { font-size: 20px; line-height: 24px; }
+  .soc-layout, .soc-data {
+    display: grid; grid-template-columns: 32fr 68fr; grid-template-rows: minmax(0,1fr);
+    gap: var(--gap); min-height: 0;
+  }
+  .soc-data { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+  .soc-layout > *, .soc-data > * {
+    grid-column: auto; min-width: 0; min-height: 0; gap: var(--gap);
+  }
+  .soc-data .soc-panel { min-height: 0; margin: 0; }
+  .soc-panel > :first-child { padding: 5px 10px; flex-shrink: 0; }
+  .soc-panel > :last-child { padding: 8px 10px; min-height: 0; }
+  .soc-telemetry { flex: 1 1 58%; }
+  .soc-chart { flex: 1 1 42%; }
+  .soc-chart .h-44 { height: 100%; min-height: 0; }
+  .soc-incidents { flex: 1 1 0; }
+  .soc-gauge { max-height: 66%; }
+  .soc-gauge > :last-child { flex: auto; overflow-y: auto; }
+  .soc-gauge svg { height: clamp(94px, 15vh, 152px); width: auto; }
+  .soc-gauge .text-4xl { font-size: clamp(22px, 3.6vh, 36px); line-height: 1; }
+  .soc-gauge .mt-2\.5 { margin-top: 0; padding-top: 5px; }
+  .soc-gauge .mb-2 { margin-bottom: 4px; }
+  .soc-gauge .py-1\.5 { padding-block: 3px; }
+  .soc-verdict { flex: 1 1 auto; overflow-y: auto; }
+  .soc-verdict > div { padding: clamp(8px, 1.4vh, 20px) 14px; }
+  .soc-verdict svg { width: 21px; height: 21px; }
+  .soc-verdict h2 { margin-top: 7px; font-size: clamp(26px, 4.6vh, 52px); }
+  .soc-verdict p { margin-top: 5px; line-height: 1.4; }
+  .soc-verdict dl { margin-top: 8px; padding-top: 6px; }
+  .soc-verdict dd { margin: 0; line-height: 20px; }
+  .soc-layout .soc-pulse, .soc-layout .soc-sequence {
+    flex: none; padding: 7px 12px; margin: 0; gap: 4px;
+  }
+  .soc-sequence h3 { font-size: 16px; line-height: 20px; }
+  .soc-sequence ol { margin-top: 4px; }
+  .soc-sequence li { padding-top: 4px; overflow-wrap: anywhere; }
+  .soc-layout [role="group"] { padding: 4px; flex: none; }
+  .soc-layout button { padding-block: 4px; }
+}
+@media screen and (min-width: 1024px) and (min-height: 560px) and (max-height: 760px) {
+  .soc-metrics > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; padding: 5px 10px; }
+  .soc-metrics > div > :last-child, .soc-metrics .inline-flex, .soc-panel .hidden { display: none; }
+  .soc-verdict > div { padding: 6px 10px; }
+  .soc-verdict h3 { font-size: 16px; line-height: 18px; }
+  .soc-verdict p { font-size: 12px; }
+  .soc-verdict h2 { margin-top: 4px; }
+  .soc-layout .soc-pulse, .soc-layout .soc-sequence { padding: 5px 9px; }
+  .soc-pulse .h-5 { height: 12px; }
+  .soc-gauge .gap-2 { gap: 4px; }
 }

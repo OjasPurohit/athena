@@ -42,7 +42,7 @@ export function StatsBar({ stats }) {
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 border border-border-subtle bg-surface divide-y lg:divide-y-0 lg:divide-x divide-border-subtle">
+    <div className="soc-metrics grid grid-cols-2 lg:grid-cols-4 border border-border-subtle bg-surface divide-y lg:divide-y-0 lg:divide-x divide-border-subtle">
       {metrics.map((item, idx) => (
         <div
           key={idx}
