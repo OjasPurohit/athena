@@ -26,47 +26,35 @@ export function AlertStream({ alerts = [] }) {
         const isPrefilter = alert.detection_method?.includes("RULE");
         const score = Number(alert.anomaly_score || 0).toFixed(2);
 
+        const method = isPrefilter ? "Rule" : "Isolation Forest";
+        const tone = isPrefilter
+          ? "bg-brass-light/10 text-brass-light"
+          : "bg-emerald-light/10 text-emerald-light";
+
         return (
-          <div
-            key={key}
-            className="py-2.5 px-2 hover:bg-surface-hover/40 transition-colors flex flex-col space-y-1"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2.5">
-                <span className="inline-flex items-center text-[11px] text-carmine-light font-medium">
-                  <span className="w-1.5 h-1.5 bg-carmine-light mr-1.5" />
-                  {score}
-                </span>
-                <span className="text-ivory font-medium text-xs tabular-nums">
-                  {alert.src_ip || "172.18.0.1"}
-                </span>
-                <span className="text-[11px] text-slate-muted">
-                  {alert.session_id?.slice(0, 8)}
-                </span>
-              </div>
-
-              <div className="flex items-center space-x-3 text-[11px] text-slate-muted">
-                <span className="text-ivory-dim">
-                  {isPrefilter ? "Rule Pre-filter" : "Isolation Forest"}
-                </span>
-                <span className="tabular-nums">
-                  {formatTime(alert.start_time || alert.evaluated_at)}
-                </span>
-              </div>
-            </div>
-
-            <div className="text-[11px] text-slate-text flex items-center justify-between">
-              <span className="truncate pr-2">
-                {alert.flag_reason || "Anomaly threshold exceeded"}
+          <article key={key} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="font-medium text-carmine-light tabular-nums">{score}</span>
+              <span className="text-ivory font-medium [overflow-wrap:anywhere]">
+                {alert.src_ip || "Unknown IP"}
               </span>
-              {alert.failed_login_count !== undefined && (
-                <span className="text-[11px] text-slate-muted whitespace-nowrap tabular-nums">
-                  {alert.failed_login_count} failures ·{" "}
-                  {(alert.login_attempts_per_min || 0).toFixed(0)}/min
-                </span>
+              <span className={`rounded px-1.5 py-0.5 text-[10px] whitespace-nowrap ${tone}`}>
+                {method}
+              </span>
+              <time className="ml-auto text-[11px] text-slate-text tabular-nums">
+                {formatTime(alert.start_time || alert.evaluated_at)}
+              </time>
+            </div>
+            <p className="text-xs font-sans text-ivory-dim leading-relaxed [overflow-wrap:anywhere]">
+              {alert.flag_reason || "Anomaly threshold exceeded"}
+            </p>
+            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-[11px] text-slate-text tabular-nums">
+              <span title={alert.session_id}>Session {alert.session_id?.slice(0, 8) || "N/A"}</span>
+              {alert.failed_login_count != null && (
+                <span>{alert.failed_login_count} failures &middot; {Number(alert.login_attempts_per_min || 0).toFixed(0)}/min</span>
               )}
             </div>
-          </div>
+          </article>
         );
       })}
     </div>

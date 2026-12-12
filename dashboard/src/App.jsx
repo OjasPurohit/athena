@@ -10,6 +10,7 @@ import { AlertStream } from "./components/AlertStream";
 import { TimelineChart } from "./components/TimelineChart";
 import { SystemStatusBar } from "./components/SystemStatusBar";
 import { ThreatStatus } from "./components/ThreatStatus";
+import { EventPulse } from "./components/EventPulse";
 import { AttackSequence } from "./components/AttackSequence";
 
 const API_BASE = "http://localhost:8000";
@@ -213,6 +214,7 @@ export default function App() {
               elapsed={replay?.elapsed}
               available={replay ? !simMessage : isConnected && state.stats.infrastructure_ok !== false}
             />
+            <EventPulse events={state.feed} />
             <AttackSequence events={state.feed} session={latestSession} replay={Boolean(replay)} />
             <div role="group" aria-label="Demo scenarios" className="grid grid-cols-2 gap-1 border border-border-subtle bg-surface p-2 print:hidden">
               {Object.entries({
@@ -239,7 +241,7 @@ export default function App() {
                     {(state.stats.total_raw_events || 0).toLocaleString()} total
                   </span>
                 }
-                className="h-[340px]"
+                className="h-[340px] grow"
               >
                 <LiveFeed events={state.feed} />
               </Panel>
@@ -252,16 +254,15 @@ export default function App() {
                     threshold 0.50
                   </span>
                 }
-                className="h-[230px]"
+                className="h-[230px] grow"
               >
                 <TimelineChart sessions={replay ? replay.history : state.sessions} timeField={replay ? "end_time" : "start_time"} />
               </Panel>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col space-y-4">
+            <div className="lg:col-span-5 min-w-0 flex flex-col space-y-4">
               <Panel
                 title="Session Threat Evaluation"
-                subtitle="Real-time ML inference & feature vector"
                 badge={
                   <span className="text-[11px] font-mono text-slate-muted">
                     {latestSession
@@ -269,20 +270,19 @@ export default function App() {
                       : "isolation-forest"}
                   </span>
                 }
-                className="h-[340px]"
+                className="shrink-0"
               >
                 <AnomalyGauge score={gaugeScore} latestSession={latestSession} />
               </Panel>
 
               <Panel
                 title="Flagged Incidents"
-                subtitle="Escalated brute-force, spray & outlier sessions"
                 badge={
                   <span className="text-[11px] font-mono text-slate-muted">
                     {state.alerts.length} recorded
                   </span>
                 }
-                className="h-[230px]"
+                className="h-[300px] grow"
               >
                 <AlertStream alerts={state.alerts} />
               </Panel>

@@ -41,7 +41,7 @@ export function AnomalyGauge({ score = 0, latestSession = null }) {
       : "Normal sysadmin activity");
 
   return (
-    <div className="flex flex-col items-center justify-between h-full">
+    <div className="flex flex-col items-center gap-2">
       <div className="relative flex items-center justify-center">
         <svg
           width={size}
@@ -121,7 +121,7 @@ export function AnomalyGauge({ score = 0, latestSession = null }) {
       </div>
 
       <div className="w-full mt-2.5 pt-2.5 border-t border-border-subtle">
-        <div className="flex items-center justify-between mb-2 text-[11px]">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 items-center justify-between mb-2 text-[11px]">
           <span className="text-slate-text font-medium">
             Session Feature Vector
           </span>
@@ -134,7 +134,7 @@ export function AnomalyGauge({ score = 0, latestSession = null }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-4 divide-x divide-border-subtle border border-border-subtle bg-canvas/50 text-center font-mono">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(66px,1fr))] divide-x divide-border-subtle border border-border-subtle bg-canvas/50 text-center font-mono">
           <div className="py-1.5 px-1">
             <div className="text-[10px] text-slate-muted">Rate/min</div>
             <div className="text-xs text-ivory mt-0.5 tabular-nums">
@@ -174,7 +174,7 @@ export function AnomalyGauge({ score = 0, latestSession = null }) {
         </div>
 
         <div
-          className="mt-2 text-[11px] text-slate-text truncate font-mono"
+          className="mt-2 text-[11px] text-slate-text leading-relaxed [overflow-wrap:anywhere] font-mono"
           title={reason}
         >
           {reason}
