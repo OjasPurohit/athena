@@ -1,0 +1,23 @@
+{
+  "source": "synthetic isolated engine",
+  "events": 35000,
+  "seconds": 75.63859280000179,
+  "rss_every_500_sessions": [
+    163303424,
+    163893248,
+    164036608,
+    164663296,
+    164663296,
+    164663296,
+    164663296,
+    165195776,
+    165298176,
+    165298176
+  ],
+  "last_five_range_bytes": 634880,
+  "retained_sessions": 64,
+  "retained_event_ids": 8192,
+  "campaigns": 32,
+  "campaign_evictions": 4968,
+  "session_evictions": 4936
+}

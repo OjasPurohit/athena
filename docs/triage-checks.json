@@ -1,0 +1,202 @@
+{
+  "source": "SYNTHETIC ONLY",
+  "seed": 712,
+  "utc": "2026-12-18T17:54:23.699767+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.15.3",
+    "psutil": "7.2.2"
+  },
+  "clusters": {
+    "n": 180,
+    "exact": {
+      "seconds": 0.1690072000019427,
+      "peak_python_bytes": 1339232,
+      "clusters": 12
+    },
+    "lsh": {
+      "seconds": 0.018610099999932572,
+      "peak_python_bytes": 130394,
+      "clusters": 12,
+      "ari": 1.0,
+      "nmi": 1.0
+    },
+    "username_jaccard": {
+      "seconds": 0.06656659999862313,
+      "peak_python_bytes": 1335832,
+      "clusters": 3,
+      "ari": 0.2943495400788436,
+      "nmi": 0.6131471927654581
+    }
+  },
+  "budgets": {
+    "target": 10,
+    "per_day": 200,
+    "shift_day": 4,
+    "daily": [
+      {
+        "day": 0,
+        "adaptive": 10,
+        "adaptive_uncapped": 10,
+        "fixed": 4,
+        "percentile": 4,
+        "evt": 4,
+        "fixed_capped": 4,
+        "percentile_capped": 4,
+        "evt_capped": 4
+      },
+      {
+        "day": 1,
+        "adaptive": 10,
+        "adaptive_uncapped": 11,
+        "fixed": 4,
+        "percentile": 12,
+        "evt": 10,
+        "fixed_capped": 4,
+        "percentile_capped": 10,
+        "evt_capped": 10
+      },
+      {
+        "day": 2,
+        "adaptive": 10,
+        "adaptive_uncapped": 10,
+        "fixed": 4,
+        "percentile": 15,
+        "evt": 14,
+        "fixed_capped": 4,
+        "percentile_capped": 10,
+        "evt_capped": 10
+      },
+      {
+        "day": 3,
+        "adaptive": 8,
+        "adaptive_uncapped": 8,
+        "fixed": 3,
+        "percentile": 12,
+        "evt": 12,
+        "fixed_capped": 3,
+        "percentile_capped": 10,
+        "evt_capped": 10
+      },
+      {
+        "day": 4,
+        "adaptive": 10,
+        "adaptive_uncapped": 15,
+        "fixed": 104,
+        "percentile": 124,
+        "evt": 129,
+        "fixed_capped": 10,
+        "percentile_capped": 10,
+        "evt_capped": 10
+      },
+      {
+        "day": 5,
+        "adaptive": 10,
+        "adaptive_uncapped": 10,
+        "fixed": 93,
+        "percentile": 24,
+        "evt": 27,
+        "fixed_capped": 10,
+        "percentile_capped": 10,
+        "evt_capped": 10
+      },
+      {
+        "day": 6,
+        "adaptive": 10,
+        "adaptive_uncapped": 10,
+        "fixed": 106,
+        "percentile": 7,
+        "evt": 9,
+        "fixed_capped": 10,
+        "percentile_capped": 7,
+        "evt_capped": 9
+      },
+      {
+        "day": 7,
+        "adaptive": 10,
+        "adaptive_uncapped": 11,
+        "fixed": 94,
+        "percentile": 3,
+        "evt": 5,
+        "fixed_capped": 10,
+        "percentile_capped": 3,
+        "evt_capped": 5
+      }
+    ],
+    "mean_absolute_error": {
+      "adaptive": 0.25,
+      "adaptive_uncapped": 1.125,
+      "fixed": 47.75,
+      "percentile": 19.125,
+      "evt": 19.25,
+      "fixed_capped": 3.125,
+      "percentile_capped": 2.0,
+      "evt_capped": 1.5
+    }
+  },
+  "prefixes": {
+    "validation": {
+      "seed": 712,
+      "rank_agreement": {
+        "24": 0.8913468019418683,
+        "48": 0.9799351838573677
+      },
+      "trees": 48
+    },
+    "input_events": 21700,
+    "observed_sessions": 3000,
+    "warmup_sessions": 100,
+    "sessions_per_simulated_day": 100,
+    "daily_cap": 20,
+    "final_five_rss_range": 3313664,
+    "median_ms": 1.7107000021496788,
+    "p95_ms": 3.8004199981514826,
+    "rss_every_150_sessions": [
+      165974016,
+      166727680,
+      167653376,
+      168349696,
+      169041920,
+      170299392,
+      171008000,
+      171950080,
+      172572672,
+      173289472,
+      174497792,
+      175489024,
+      175849472,
+      176656384,
+      177557504,
+      178167808,
+      179183616,
+      179793920,
+      180858880,
+      181481472
+    ],
+    "active": 64,
+    "campaigns": 32,
+    "seen": 8192,
+    "evictions": 3036,
+    "bucket_count": 512,
+    "admitted": 599,
+    "admitted_before_first_command_in_top100": 85,
+    "median_events": 1.0,
+    "median_seconds": 0.0,
+    "sessions_with_quarter_point_swing": 1481,
+    "top100_overlap": {
+      "(0.5, 0.25, 0.1, 0.15)": 1.0,
+      "(0.7, 0.1, 0.1, 0.1)": 0.99,
+      "(0.3, 0.5, 0.1, 0.1)": 1.0
+    },
+    "perturbation": {
+      "n": 300,
+      "mean_top_change": 0.011007837045871983,
+      "mean_random_change": 0.0067250208673714455,
+      "top_wins": 0.63
+    }
+  },
+  "elapsed_seconds": 45.64993269999832
+}

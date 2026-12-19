@@ -1,0 +1,288 @@
+{
+  "run_id": "20261219_093222",
+  "seed": 42,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cores": 16,
+  "python": "3.11.9",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.9.1",
+    "psutil": "7.2.2"
+  },
+  "evidence_level": "SYNTHETIC GENERATOR SANITY CHECK",
+  "n_sessions": 500,
+  "n_splits": 5,
+  "positive_labels": 45,
+  "aggregate": {
+    "n_folds": 5,
+    "detectors": {
+      "B0": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.088,
+        "average_precision_std": 0.007302967433402216,
+        "average_precision_ci95": [
+          0.08266666666666667,
+          0.09333333333333334
+        ],
+        "roc_auc_mean": 0.5,
+        "roc_auc_std": 0.0,
+        "precision_at_k": {
+          "1": 0.2,
+          "5": 0.24000000000000005,
+          "10": 0.13999999999999999,
+          "20": 0.14,
+          "50": 0.08399999999999999
+        },
+        "recall_at_k": {
+          "1": 0.02857142857142857,
+          "5": 0.17142857142857143,
+          "10": 0.2,
+          "20": 0.4095238095238095,
+          "50": 0.6285714285714286
+        }
+      },
+      "B1": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.12473348671667647,
+        "average_precision_std": 0.05484891185145111,
+        "average_precision_ci95": [
+          0.09307392700170922,
+          0.17313648754265762
+        ],
+        "roc_auc_mean": 0.5276864368935981,
+        "roc_auc_std": 0.1768340757298869,
+        "precision_at_k": {
+          "1": 0.4,
+          "5": 0.08,
+          "10": 0.08,
+          "20": 0.09,
+          "50": 0.088
+        },
+        "recall_at_k": {
+          "1": 0.05714285714285714,
+          "5": 0.05714285714285714,
+          "10": 0.12380952380952381,
+          "20": 0.28095238095238095,
+          "50": 0.6714285714285715
+        }
+      },
+      "D1": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.5864251578767707,
+        "average_precision_std": 0.13857946557104409,
+        "average_precision_ci95": [
+          0.4815667928461707,
+          0.6941232048374906
+        ],
+        "roc_auc_mean": 0.9031563349977672,
+        "roc_auc_std": 0.03984398017321313,
+        "precision_at_k": {
+          "1": 1.0,
+          "5": 0.5199999999999999,
+          "10": 0.34,
+          "20": 0.3,
+          "50": 0.132
+        },
+        "recall_at_k": {
+          "1": 0.15238095238095237,
+          "5": 0.40476190476190477,
+          "10": 0.5285714285714286,
+          "20": 0.9095238095238095,
+          "50": 1.0
+        }
+      },
+      "D2": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.34418449571540044,
+        "average_precision_std": 0.25531652723612586,
+        "average_precision_ci95": [
+          0.16386332470587348,
+          0.5587666280578438
+        ],
+        "roc_auc_mean": 0.6426947590630455,
+        "roc_auc_std": 0.1767543133504346,
+        "precision_at_k": {
+          "1": 0.6,
+          "5": 0.36,
+          "10": 0.18,
+          "20": 0.09,
+          "50": 0.132
+        },
+        "recall_at_k": {
+          "1": 0.09047619047619047,
+          "5": 0.2761904761904762,
+          "10": 0.2761904761904762,
+          "20": 0.2761904761904762,
+          "50": 1.0
+        }
+      },
+      "D3": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.1337905121870639,
+        "average_precision_std": 0.11260806345021548,
+        "average_precision_ci95": [
+          0.07428033205619412,
+          0.23384831136555279
+        ],
+        "roc_auc_mean": 0.4108066414971786,
+        "roc_auc_std": 0.28182944495646883,
+        "precision_at_k": {
+          "1": 0.0,
+          "5": 0.08,
+          "10": 0.06000000000000001,
+          "20": 0.08,
+          "50": 0.064
+        },
+        "recall_at_k": {
+          "1": 0.0,
+          "5": 0.06666666666666667,
+          "10": 0.09523809523809523,
+          "20": 0.2523809523809524,
+          "50": 0.4904761904761904
+        }
+      },
+      "D3b": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.3153783914837437,
+        "average_precision_std": 0.21371498410557477,
+        "average_precision_ci95": [
+          0.16424274231850008,
+          0.4961726635318159
+        ],
+        "roc_auc_mean": 0.6848292940364551,
+        "roc_auc_std": 0.1293486758704225,
+        "precision_at_k": {
+          "1": 0.6,
+          "5": 0.24000000000000005,
+          "10": 0.18,
+          "20": 0.12,
+          "50": 0.11599999999999999
+        },
+        "recall_at_k": {
+          "1": 0.09047619047619047,
+          "5": 0.1857142857142857,
+          "10": 0.2761904761904762,
+          "20": 0.3714285714285715,
+          "50": 0.8857142857142858
+        }
+      },
+      "D4": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.4873342276817249,
+        "average_precision_std": 0.3390953957489418,
+        "average_precision_ci95": [
+          0.24730050154205663,
+          0.7939062831521848
+        ],
+        "roc_auc_mean": 0.740210287013356,
+        "roc_auc_std": 0.2052624201380279,
+        "precision_at_k": {
+          "1": 0.8,
+          "5": 0.48,
+          "10": 0.27999999999999997,
+          "20": 0.17,
+          "50": 0.11200000000000002
+        },
+        "recall_at_k": {
+          "1": 0.11904761904761904,
+          "5": 0.36666666666666664,
+          "10": 0.42857142857142855,
+          "20": 0.5142857142857142,
+          "50": 0.8476190476190476
+        }
+      },
+      "D6": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 0.6143960221717241,
+        "average_precision_std": 0.2775376501790653,
+        "average_precision_ci95": [
+          0.39903307118370634,
+          0.8181045751633989
+        ],
+        "roc_auc_mean": 0.883321154548776,
+        "roc_auc_std": 0.10982203818114848,
+        "precision_at_k": {
+          "1": 0.8,
+          "5": 0.5199999999999999,
+          "10": 0.42000000000000004,
+          "20": 0.27,
+          "50": 0.128
+        },
+        "recall_at_k": {
+          "1": 0.12380952380952381,
+          "5": 0.4095238095238095,
+          "10": 0.6523809523809524,
+          "20": 0.8285714285714286,
+          "50": 0.9714285714285715
+        }
+      },
+      "priority": {
+        "folds_with_two_classes": 5,
+        "average_precision_mean": 1.0,
+        "average_precision_std": 0.0,
+        "average_precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0,
+        "precision_at_k": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 0.6599999999999999,
+          "20": 0.32999999999999996,
+          "50": 0.132
+        },
+        "recall_at_k": {
+          "1": 0.15238095238095237,
+          "5": 0.761904761904762,
+          "10": 1.0,
+          "20": 1.0,
+          "50": 1.0
+        }
+      }
+    },
+    "interpretation": "Descriptive rolling-fold results on generator-planted labels. Fold bootstrap intervals are not a substitute for multi-day real-data replication."
+  },
+  "fold_checks": [
+    {
+      "train": 48,
+      "test": 75,
+      "ensemble_reference_count": 64,
+      "distinct_ensemble_scores": 58,
+      "permuted_priority_ap": 0.08630347143278179
+    },
+    {
+      "train": 123,
+      "test": 75,
+      "ensemble_reference_count": 364,
+      "distinct_ensemble_scores": 70,
+      "permuted_priority_ap": 0.0994671876291911
+    },
+    {
+      "train": 198,
+      "test": 75,
+      "ensemble_reference_count": 512,
+      "distinct_ensemble_scores": 68,
+      "permuted_priority_ap": 0.08699436763952893
+    },
+    {
+      "train": 273,
+      "test": 75,
+      "ensemble_reference_count": 512,
+      "distinct_ensemble_scores": 65,
+      "permuted_priority_ap": 0.10097541512205302
+    },
+    {
+      "train": 348,
+      "test": 75,
+      "ensemble_reference_count": 512,
+      "distinct_ensemble_scores": 60,
+      "permuted_priority_ap": 0.12873512095114528
+    }
+  ],
+  "no_campaign_priority_ap": 0.39676089220181154,
+  "scope": "Synthetic final-session ranking only. Novelty is planted by assigning fresh generator families."
+}

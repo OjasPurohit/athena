@@ -1,0 +1,15 @@
+Local Phase 5 verification, 19 December 2026
+python -m pytest tests/deploy tests/v2 tests/triage tests/eval -q --disable-warnings --tb=short
+.........................................                                [100%]
+41 passed in 20.38s
+
+Chrome headless on loopback with a temporary profile
+Read-token form, authenticated page and polling passed
+Standalone synthetic replay at 1280 and 390 pixels
+Play, pause, rate, seek, watermark, layout and script-error checks passed
+
+Docker Compose v5.8.1 rendered the syntax fixture offline
+Authentication disabled and wildcard listener mutations were rejected
+Local Docker daemon refused access to the desktop-linux named pipe
+No image digests locked and no containers started
+Live counts, kill scope and restore writes tested using mocks only

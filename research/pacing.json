@@ -1,0 +1,82 @@
+{
+  "original": {
+    "days": 5,
+    "novel": 52,
+    "first20_hits": 10,
+    "final20_hits": 50,
+    "priority_ap": 0.8404805817082549,
+    "ensemble_ap": 0.9082383975469179,
+    "all_slots": 273,
+    "all_hits": 51,
+    "all_early_top": 39,
+    "all_early_hits": 38,
+    "all_full_at": null,
+    "all_novel_after": 0,
+    "immediate_slots": 100,
+    "immediate_hits": 17,
+    "immediate_early_top": 16,
+    "immediate_early_hits": 15,
+    "immediate_full_at": [
+      35,
+      38
+    ],
+    "immediate_novel_after": 35,
+    "paced_slots": 100,
+    "paced_hits": 16,
+    "paced_early_top": 11,
+    "paced_early_hits": 12,
+    "paced_full_at": [
+      78,
+      84
+    ],
+    "paced_novel_after": 6,
+    "shared_slots": 50,
+    "shared_hits": 6,
+    "client_nominations": 52,
+    "client_hits": 52,
+    "client_slots": 52,
+    "wins": 2,
+    "ties": 0,
+    "losses": 3
+  },
+  "follow_up": {
+    "days": 25,
+    "novel": 247,
+    "first20_hits": 59,
+    "final20_hits": 168,
+    "priority_ap": 0.6217363801042025,
+    "ensemble_ap": 0.7012847192692258,
+    "all_slots": 1343,
+    "all_hits": 229,
+    "all_early_top": 187,
+    "all_early_hits": 196,
+    "all_full_at": null,
+    "all_novel_after": 0,
+    "immediate_slots": 500,
+    "immediate_hits": 91,
+    "immediate_early_top": 77,
+    "immediate_early_hits": 82,
+    "immediate_full_at": [
+      36,
+      42
+    ],
+    "immediate_novel_after": 150,
+    "paced_slots": 500,
+    "paced_hits": 92,
+    "paced_early_top": 66,
+    "paced_early_hits": 80,
+    "paced_full_at": [
+      79,
+      82
+    ],
+    "paced_novel_after": 44,
+    "shared_slots": 250,
+    "shared_hits": 55,
+    "client_nominations": 247,
+    "client_hits": 247,
+    "client_slots": 247,
+    "wins": 5,
+    "ties": 9,
+    "losses": 11
+  }
+}

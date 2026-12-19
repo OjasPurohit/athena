@@ -1,0 +1,11 @@
+
+> dashboard@0.0.0 lint
+> oxlint
+
+src/hooks/useWebSocket.js:63:16: warning eslint(no-unused-vars): Catch parameter 'err' is caught but never used. help: Consider handling this error.
+src/App.jsx:60:22: warning react(purity): Cannot call impure function during render help: `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+src/components/TimelineChart.jsx:161:30: warning react(static-components): Cannot create components during render help: Components created during render will reset their state each time they are created. Declare components outside of render
+src/components/TimelineChart.jsx:175:19: warning react(static-components): Cannot create components during render help: Components created during render will reset their state each time they are created. Declare components outside of render
+src/components/TimelineChart.jsx:27:23: warning react-hooks(exhaustive-deps): React Hook useMemo has a missing dependency: 'highlightCount' help: Either include it or remove the dependency array.
+src/hooks/useDemoLogins.js:15:7: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+exit 0

@@ -1,0 +1,1532 @@
+[
+  {
+    "session": {
+      "id": "lab-001",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:00Z",
+      "last_seen": "2026-01-01T10:00:00Z",
+      "events_seen": 1,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-001",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-001-0",
+      "session_id": "lab-001",
+      "ts": "2026-01-01T10:00:00Z",
+      "kind": "cowrie.login.success",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-001",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:00Z",
+      "last_seen": "2026-01-01T10:00:01Z",
+      "events_seen": 2,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 1,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-001",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-001-1",
+      "session_id": "lab-001",
+      "ts": "2026-01-01T10:00:01Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-001",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:00Z",
+      "last_seen": "2026-01-01T10:00:02Z",
+      "events_seen": 3,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 30.0,
+        "unique_usernames": 1,
+        "session_duration": 2.0,
+        "command_count": 2,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-001",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-001-2",
+      "session_id": "lab-001",
+      "ts": "2026-01-01T10:00:02Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-001",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:00Z",
+      "last_seen": "2026-01-01T10:00:03Z",
+      "events_seen": 4,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 20.0,
+        "unique_usernames": 1,
+        "session_duration": 3.0,
+        "command_count": 3,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-001",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-001-3",
+      "session_id": "lab-001",
+      "ts": "2026-01-01T10:00:03Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-001",
+      "state": "closed",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:00Z",
+      "last_seen": "2026-01-01T10:00:04Z",
+      "events_seen": 5,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 15.0,
+        "unique_usernames": 1,
+        "session_duration": 4.0,
+        "command_count": 4,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-001",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-001-4",
+      "session_id": "lab-001",
+      "ts": "2026-01-01T10:00:04Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-002",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:05Z",
+      "last_seen": "2026-01-01T10:00:05Z",
+      "events_seen": 1,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 1
+      },
+      "scores": {
+        "session_id": "lab-002",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-002-0",
+      "session_id": "lab-002",
+      "ts": "2026-01-01T10:00:05Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-002",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:05Z",
+      "last_seen": "2026-01-01T10:00:06Z",
+      "events_seen": 2,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 120.0,
+        "unique_usernames": 2,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 2
+      },
+      "scores": {
+        "session_id": "lab-002",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-002-1",
+      "session_id": "lab-002",
+      "ts": "2026-01-01T10:00:06Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-002",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:05Z",
+      "last_seen": "2026-01-01T10:00:07Z",
+      "events_seen": 3,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 90.0,
+        "unique_usernames": 3,
+        "session_duration": 2.0,
+        "command_count": 0,
+        "failed_login_count": 3
+      },
+      "scores": {
+        "session_id": "lab-002",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-002-2",
+      "session_id": "lab-002",
+      "ts": "2026-01-01T10:00:07Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-002",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:05Z",
+      "last_seen": "2026-01-01T10:00:08Z",
+      "events_seen": 4,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 80.0,
+        "unique_usernames": 4,
+        "session_duration": 3.0,
+        "command_count": 0,
+        "failed_login_count": 4
+      },
+      "scores": {
+        "session_id": "lab-002",
+        "legacy_composite": null,
+        "rule_triggered": true,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-002-3",
+      "session_id": "lab-002",
+      "ts": "2026-01-01T10:00:08Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-002",
+      "state": "closed",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:05Z",
+      "last_seen": "2026-01-01T10:00:09Z",
+      "events_seen": 5,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 75.0,
+        "unique_usernames": 5,
+        "session_duration": 4.0,
+        "command_count": 0,
+        "failed_login_count": 5
+      },
+      "scores": {
+        "session_id": "lab-002",
+        "legacy_composite": null,
+        "rule_triggered": true,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-002-4",
+      "session_id": "lab-002",
+      "ts": "2026-01-01T10:00:09Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-003",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:10Z",
+      "last_seen": "2026-01-01T10:00:10Z",
+      "events_seen": 1,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-003",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-003-0",
+      "session_id": "lab-003",
+      "ts": "2026-01-01T10:00:10Z",
+      "kind": "cowrie.login.success",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-003",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:10Z",
+      "last_seen": "2026-01-01T10:00:11Z",
+      "events_seen": 2,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 1,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-003",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-003-1",
+      "session_id": "lab-003",
+      "ts": "2026-01-01T10:00:11Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-003",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:10Z",
+      "last_seen": "2026-01-01T10:00:12Z",
+      "events_seen": 3,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 30.0,
+        "unique_usernames": 1,
+        "session_duration": 2.0,
+        "command_count": 2,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-003",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-003-2",
+      "session_id": "lab-003",
+      "ts": "2026-01-01T10:00:12Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-003",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:10Z",
+      "last_seen": "2026-01-01T10:00:13Z",
+      "events_seen": 4,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 20.0,
+        "unique_usernames": 1,
+        "session_duration": 3.0,
+        "command_count": 3,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-003",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-003-3",
+      "session_id": "lab-003",
+      "ts": "2026-01-01T10:00:13Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-003",
+      "state": "closed",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:10Z",
+      "last_seen": "2026-01-01T10:00:14Z",
+      "events_seen": 5,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 15.0,
+        "unique_usernames": 1,
+        "session_duration": 4.0,
+        "command_count": 4,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-003",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-003-4",
+      "session_id": "lab-003",
+      "ts": "2026-01-01T10:00:14Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-004",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:15Z",
+      "last_seen": "2026-01-01T10:00:15Z",
+      "events_seen": 1,
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 1
+      },
+      "scores": {
+        "session_id": "lab-004",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-brute-force",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-004-0",
+      "session_id": "lab-004",
+      "ts": "2026-01-01T10:00:15Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-004",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:15Z",
+      "last_seen": "2026-01-01T10:00:16Z",
+      "events_seen": 2,
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "features": {
+        "login_attempts_per_min": 120.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 2
+      },
+      "scores": {
+        "session_id": "lab-004",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-brute-force",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-004-1",
+      "session_id": "lab-004",
+      "ts": "2026-01-01T10:00:16Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-004",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:15Z",
+      "last_seen": "2026-01-01T10:00:17Z",
+      "events_seen": 3,
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "features": {
+        "login_attempts_per_min": 90.0,
+        "unique_usernames": 1,
+        "session_duration": 2.0,
+        "command_count": 0,
+        "failed_login_count": 3
+      },
+      "scores": {
+        "session_id": "lab-004",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-brute-force",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-004-2",
+      "session_id": "lab-004",
+      "ts": "2026-01-01T10:00:17Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-004",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:15Z",
+      "last_seen": "2026-01-01T10:00:18Z",
+      "events_seen": 4,
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "features": {
+        "login_attempts_per_min": 80.0,
+        "unique_usernames": 1,
+        "session_duration": 3.0,
+        "command_count": 0,
+        "failed_login_count": 4
+      },
+      "scores": {
+        "session_id": "lab-004",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-brute-force",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-004-3",
+      "session_id": "lab-004",
+      "ts": "2026-01-01T10:00:18Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-004",
+      "state": "closed",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:15Z",
+      "last_seen": "2026-01-01T10:00:19Z",
+      "events_seen": 5,
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "features": {
+        "login_attempts_per_min": 75.0,
+        "unique_usernames": 1,
+        "session_duration": 4.0,
+        "command_count": 0,
+        "failed_login_count": 5
+      },
+      "scores": {
+        "session_id": "lab-004",
+        "legacy_composite": null,
+        "rule_triggered": true,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-brute-force",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-004-4",
+      "session_id": "lab-004",
+      "ts": "2026-01-01T10:00:19Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "49a3f83f7bbcebc79a262be7",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-005",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:20Z",
+      "last_seen": "2026-01-01T10:00:20Z",
+      "events_seen": 1,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-005",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-005-0",
+      "session_id": "lab-005",
+      "ts": "2026-01-01T10:00:20Z",
+      "kind": "cowrie.login.success",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-005",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:20Z",
+      "last_seen": "2026-01-01T10:00:21Z",
+      "events_seen": 2,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 1,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-005",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-005-1",
+      "session_id": "lab-005",
+      "ts": "2026-01-01T10:00:21Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-005",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:20Z",
+      "last_seen": "2026-01-01T10:00:22Z",
+      "events_seen": 3,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 30.0,
+        "unique_usernames": 1,
+        "session_duration": 2.0,
+        "command_count": 2,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-005",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-005-2",
+      "session_id": "lab-005",
+      "ts": "2026-01-01T10:00:22Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-005",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:20Z",
+      "last_seen": "2026-01-01T10:00:23Z",
+      "events_seen": 4,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 20.0,
+        "unique_usernames": 1,
+        "session_duration": 3.0,
+        "command_count": 3,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-005",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-005-3",
+      "session_id": "lab-005",
+      "ts": "2026-01-01T10:00:23Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-005",
+      "state": "closed",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:20Z",
+      "last_seen": "2026-01-01T10:00:24Z",
+      "events_seen": 5,
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "features": {
+        "login_attempts_per_min": 15.0,
+        "unique_usernames": 1,
+        "session_duration": 4.0,
+        "command_count": 4,
+        "failed_login_count": 0
+      },
+      "scores": {
+        "session_id": "lab-005",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 0.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "low",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-benign",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-005-4",
+      "session_id": "lab-005",
+      "ts": "2026-01-01T10:00:24Z",
+      "kind": "cowrie.command.input",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "36ed090d74ad9c694a935e9f",
+      "command": "pwd"
+    }
+  },
+  {
+    "session": {
+      "id": "lab-006",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:25Z",
+      "last_seen": "2026-01-01T10:00:25Z",
+      "events_seen": 1,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 60.0,
+        "unique_usernames": 1,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 1
+      },
+      "scores": {
+        "session_id": "lab-006",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-006-0",
+      "session_id": "lab-006",
+      "ts": "2026-01-01T10:00:25Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-006",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:25Z",
+      "last_seen": "2026-01-01T10:00:26Z",
+      "events_seen": 2,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 120.0,
+        "unique_usernames": 2,
+        "session_duration": 1.0,
+        "command_count": 0,
+        "failed_login_count": 2
+      },
+      "scores": {
+        "session_id": "lab-006",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-006-1",
+      "session_id": "lab-006",
+      "ts": "2026-01-01T10:00:26Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-006",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:25Z",
+      "last_seen": "2026-01-01T10:00:27Z",
+      "events_seen": 3,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 90.0,
+        "unique_usernames": 3,
+        "session_duration": 2.0,
+        "command_count": 0,
+        "failed_login_count": 3
+      },
+      "scores": {
+        "session_id": "lab-006",
+        "legacy_composite": null,
+        "rule_triggered": false,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-006-2",
+      "session_id": "lab-006",
+      "ts": "2026-01-01T10:00:27Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-006",
+      "state": "open",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:25Z",
+      "last_seen": "2026-01-01T10:00:28Z",
+      "events_seen": 4,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 80.0,
+        "unique_usernames": 4,
+        "session_duration": 3.0,
+        "command_count": 0,
+        "failed_login_count": 4
+      },
+      "scores": {
+        "session_id": "lab-006",
+        "legacy_composite": null,
+        "rule_triggered": true,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-006-3",
+      "session_id": "lab-006",
+      "ts": "2026-01-01T10:00:28Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  },
+  {
+    "session": {
+      "id": "lab-006",
+      "state": "closed",
+      "source": "SYNTHETIC",
+      "first_seen": "2026-01-01T10:00:25Z",
+      "last_seen": "2026-01-01T10:00:29Z",
+      "events_seen": 5,
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "features": {
+        "login_attempts_per_min": 75.0,
+        "unique_usernames": 5,
+        "session_duration": 4.0,
+        "command_count": 0,
+        "failed_login_count": 5
+      },
+      "scores": {
+        "session_id": "lab-006",
+        "legacy_composite": null,
+        "rule_triggered": true,
+        "detectors": null,
+        "tail_ranks": null
+      },
+      "priority": 1.0,
+      "reasons": [
+        {
+          "feature": "fixture_failure",
+          "direction": "high",
+          "weight": null
+        }
+      ],
+      "campaign_id": "fixture-spray",
+      "p_value": null,
+      "campaign_novelty": null,
+      "flag_latency_events": null,
+      "flag_latency_seconds": null,
+      "prefix_features": null,
+      "priority_swings": null
+    },
+    "event": {
+      "id": "lab-006-4",
+      "session_id": "lab-006",
+      "ts": "2026-01-01T10:00:29Z",
+      "kind": "cowrie.login.failed",
+      "source": "SYNTHETIC",
+      "ip_display": "hashed",
+      "ip": "84d72df29518545e3065162f",
+      "command": null
+    }
+  }
+]

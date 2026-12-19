@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena · Local monitor</title>
+<style>
+*{box-sizing:border-box}body{background:#0b131a;color:#e7eff3;font:15px/1.5 system-ui;margin:0}main{max-width:1060px;margin:auto;padding:28px clamp(15px,4vw,54px)}
+header,.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #2c3e48;padding-bottom:22px;margin-bottom:36px}
+strong{letter-spacing:.15em}small,#kind,#count,td:first-child{font:13px/1.5 ui-monospace,Consolas,monospace;color:#a7bdc9}
+#tag{border:1px solid #f7c678;color:#f7c678;padding:5px 12px;border-radius:4px;font-weight:700;font-size:13px;letter-spacing:.08em}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 4px}h2{font-size:18px}
+#state{color:#87e3ce;font-weight:650}#state.issue{color:#ffac88}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#273946;margin:26px 0;border:1px solid #273946;border-radius:9px;overflow:hidden}
+.stats div{background:#12202a;padding:16px 20px;color:#a9c1ce}.stats b{font-size:32px;display:block;color:#f5f8f8;font-weight:550}
+.controls{padding:17px;background:#182831;border-radius:8px}button,select{background:#253f4a;color:white;border:0;border-radius:5px;padding:10px 16px;font:inherit;cursor:pointer}button{background:#91e5cd;color:#0d2523;font-weight:650;min-width:94px}input{flex:1;min-width:90px;accent-color:#8ce1c8}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #263843;padding:13px 6px}th{color:#a8bdc9;font-size:12px;font-weight:500}td{font-size:14px}td:nth-child(3){width:34%}i{display:inline-block;vertical-align:middle;background:#314953;width:62%;height:6px;border-radius:4px;margin-right:12px;overflow:hidden}i span{display:block;background:#83d9c5;height:100%}footer{color:#9eb3bf;margin-top:22px;font-size:13px}[hidden]{display:none!important}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}i{display:none}th,td{padding:10px 3px;font-size:12px}td:nth-child(3){width:auto}header{margin-bottom:18px}#slider{order:3;flex-basis:100%}.stats div{padding:11px}}
+</style></head>
+<body><main><header><strong>ATHENA <small>/ LOCAL MONITOR</small></strong><span id="tag"></span></header>
+<div class="line"><h1 id="title">Session activity</h1><span id="state"></span></div>
+<small id="note"></small>
+<section class="stats"><div>Sessions<b id="sessions"></b></div><div>Sources<b id="sources"></b></div><div>Retained events<b id="events"></b></div><div>Flagged sessions<b id="alerts"></b></div></section>
+<div class="controls" id="controls"><button id="play">Play</button><input type="range" aria-label="Event number" id="slider" min="0" value="0"><span id="count"></span><select aria-label="Playback rate" id="rate"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<div class="line"><h2>Highest priorities</h2><span id="kind"></span></div>
+<table><thead><tr><th>Session</th><th>Events</th><th>Priority</th><th>First flag</th><th>State</th></tr></thead><tbody></tbody></table>
+<footer id="footer"></footer>
+<script>
+const frames=__FRAMES__,el=id=>document.getElementById(id);
+let index=frames.length-1,timer=null;
+function draw(f){
+const live=f.mode==='live';
+el('tag').textContent=f.source==='SYNTHETIC'?'SYNTHETIC':f.mode==='replay'?'OFFLINE REPLAY':f.source;
+el('title').textContent=live?'Last hour':f.mode==='dev'?'Development feed':'Session replay';
+el('note').textContent=live?'Estimated distinct sessions and sources over the last hour. Event and flag counts use the retained window.':'Sessions and sources in the last hour of recording time. Priority ranges from 0 to 1.';
+el('state').textContent=f.disk_alarm?'LOW DISK SPACE':f.state;
+el('state').className=f.disk_alarm||['UNAVAILABLE','SILENT','API UNAVAILABLE'].includes(f.state)?'issue':'';
+for(const id of ['sessions','sources','events','alerts'])el(id).textContent=f[id]??'—';
+el('kind').textContent=f.kind||'';
+el('count').textContent=(index+1)+' / '+frames.length;
+el('slider').value=index;
+const body=document.querySelector('tbody');body.replaceChildren();
+for(const r of f.rows){
+const row=body.insertRow();row.insertCell().textContent=r.id;row.insertCell().textContent=r.events;
+const cell=row.insertCell(),bar=document.createElement('i'),fill=document.createElement('span');fill.style.width=(100*r.priority)+'%';bar.append(fill);cell.append(bar,r.priority.toFixed(3));
+row.insertCell().textContent=r.flag===null?'—':'Event '+r.flag;row.insertCell().textContent=r.state}
+el('footer').textContent=f.source==='SYNTHETIC'?'Generated locally from inert fixtures. No network traffic was sent to a honeypot.':live?'Last event age '+(f.lag_seconds===null?'unknown':f.lag_seconds+' s')+' · '+f.disk_free_gib+' GiB free':'Local access only. Session identifiers are pseudonymous.';
+}
+function stop(){clearTimeout(timer);timer=null;el('play').textContent='Play'}
+function advance(){draw(frames[index]);if(index===frames.length-1){stop();return}timer=setTimeout(()=>{index++;advance()},800/Number(el('rate').value))}
+el('controls').hidden=frames.length<2;el('slider').max=frames.length-1;
+el('slider').oninput=e=>{stop();index=Number(e.target.value);draw(frames[index])};
+el('play').onclick=()=>{if(timer!==null){stop();return}if(index===frames.length-1)index=0;el('play').textContent='Pause';advance()};
+draw(frames[index]);
+if(['live','dev'].includes(frames[0].mode)&&window.localReadToken)setInterval(async()=>{try{const r=await fetch('/?json=1',{headers:{Authorization:'Bearer '+window.localReadToken}});if(!r.ok)throw Error();draw(await r.json())}catch{el('state').className='issue';el('state').textContent='STALE'}},5000);
+</script></main></body></html>

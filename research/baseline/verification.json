@@ -1,0 +1,68 @@
+{
+  "reference": "20261219_113645",
+  "repeat": "20261219_115522",
+  "files": {
+    "tables/ablations.csv": {
+      "reference": "093833e84aae905440d3525356de03860884d5294cdf6f135eccb61c6e176bf5",
+      "match": true
+    },
+    "tables/admissions.csv": {
+      "reference": "2617346c70e85a8162a35234c16bd068a08125b34aa5afbefcd5875fa3368f55",
+      "match": true
+    },
+    "tables/budget_drift.csv": {
+      "reference": "d837688e0f8fd7b3cf1dce0782e0ea7bbd527b517f62896ad45203747e0c6a49",
+      "match": true
+    },
+    "tables/cross_validation.csv": {
+      "reference": "24e3ab4b978698f56825c78848b63e45247f27a48508999501e1ef779a6c2681",
+      "match": true
+    },
+    "tables/day_scores.csv": {
+      "reference": "809fb97cb3b4eb417f26b0d2160073e2399b7ca3f15f93f55604073ccf14f8eb",
+      "match": true
+    },
+    "figures/triage.png": {
+      "reference": "e297b6e1612ccef5b3c51f30fc7fc56a8341a7fbfa27f976df6063ae32160b88",
+      "match": true
+    }
+  },
+  "matched": {
+    "seed": true,
+    "bootstrap_seed": true,
+    "fixture_sha256": true,
+    "protocol": true,
+    "n_sessions": true,
+    "positive_labels": true,
+    "days": true,
+    "campaign_awareness": true,
+    "ranking": true,
+    "paired": true,
+    "admissions": true,
+    "ablations": true,
+    "budget": true,
+    "flag_latency": true,
+    "lsh.ari": true,
+    "lsh.nmi": true,
+    "lsh.clusters": true,
+    "exact.clusters": true,
+    "username_jaccard.ari": true,
+    "username_jaccard.nmi": true,
+    "username_jaccard.clusters": true
+  },
+  "seed": 19026,
+  "input_sha256": "f44d9f7dd8734c5555f2894bd86363ef935716bebef2f46afa96902fc70960d7",
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cores": 16,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    }
+  },
+  "variable_fields": "Dates, resource measurements and run identifiers excluded from numeric equality."
+}

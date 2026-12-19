@@ -1,0 +1,7 @@
+2026-12-18 22:41:25 [INFO] [AthenaDetector] Loaded existing Isolation Forest model from <REPO>\ml\isolation_forest.joblib
+model 150 0.05
+benign 5 events 1 sessions 0 alerts [(0.2297, 'BENIGN')]
+brute-force 5 events 1 sessions 1 alerts [(0.85, 'RULE_PREFILTER')]
+spray 5 events 1 sessions 1 alerts [(0.87, 'RULE_PREFILTER')]
+replay 30 events 10 sessions 10 alerts [(0.6751, 'ISOLATION_FOREST')]
+success only 0

@@ -1,0 +1,28 @@
+Flutter analyze and tests with ATHENA_TRIAGE=1 during tests
+Analyzing app...
+No issues found! (ran in 34.6s)
+00:00 +0: loading app/test/transport_test.dart
+00:00 +0: app/test/transport_test.dart: loopback HTTP + socket handshake, labelled replay, scope check and updates
+00:07 +1: loading app/test/widget_test.dart
+00:07 +1: app/test/widget_test.dart: (setUpAll)
+00:08 +1: app/test/widget_test.dart: origin policy
+00:08 +2: app/test/widget_test.dart: text contrast on panels
+00:08 +3: app/test/widget_test.dart: recorded replay round trip
+00:08 +4: app/test/widget_test.dart: Command Center 1366.0
+00:08 +5: app/test/widget_test.dart: Session Investigator 1366.0
+00:08 +6: app/test/widget_test.dart: Campaigns 1366.0
+00:08 +7: app/test/widget_test.dart: Model Lab 1366.0
+00:09 +8: app/test/widget_test.dart: Red-Team Console 1366.0
+00:09 +9: app/test/widget_test.dart: Replay 1366.0
+00:09 +10: app/test/widget_test.dart: Sources 1366.0
+00:09 +11: app/test/widget_test.dart: Settings 1366.0
+00:09 +12: app/test/widget_test.dart: Command Center 390.0
+00:09 +13: app/test/widget_test.dart: Session Investigator 390.0
+00:09 +14: app/test/widget_test.dart: Campaigns 390.0
+00:09 +15: app/test/widget_test.dart: Model Lab 390.0
+00:09 +16: app/test/widget_test.dart: Red-Team Console 390.0
+00:09 +17: app/test/widget_test.dart: Replay 390.0
+00:09 +18: app/test/widget_test.dart: Sources 390.0
+00:09 +19: app/test/widget_test.dart: Settings 390.0
+00:09 +20: app/test/widget_test.dart: (tearDownAll)
+00:10 +20: All tests passed!

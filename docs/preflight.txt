@@ -1,0 +1,15 @@
+22:42:19 [INFO] [AttackSim] ============================================================
+22:42:19 [INFO] [AttackSim]  Project Athena ù Honeypot Attack Simulator
+22:42:19 [INFO] [AttackSim] ============================================================
+22:42:22 [ERROR] [AttackSim] Honeypot unavailable: Timed out after 3s waiting for 127.0.0.1:2222
+benign exit 1
+22:42:22 [INFO] [AttackSim] ============================================================
+22:42:22 [INFO] [AttackSim]  Project Athena ù Honeypot Attack Simulator
+22:42:22 [INFO] [AttackSim] ============================================================
+22:42:25 [ERROR] [AttackSim] Honeypot unavailable: Timed out after 3s waiting for 127.0.0.1:2222
+brute-force exit 1
+22:42:25 [INFO] [AttackSim] ============================================================
+22:42:25 [INFO] [AttackSim]  Project Athena ù Honeypot Attack Simulator
+22:42:25 [INFO] [AttackSim] ============================================================
+spray exit 1
+22:42:28 [ERROR] [AttackSim] Honeypot unavailable: Timed out after 3s waiting for 127.0.0.1:2222

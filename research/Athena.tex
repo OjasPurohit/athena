@@ -1,0 +1,335 @@
+% Project Athena | self-contained source | compile twice with pdfLaTeX or Tectonic.
+% In the IEEE SPS v1.1 project the supplied local class takes precedence.
+% In a blank project use the portable two-column layout below.
+% Original template: https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj
+\newif\iflocalSPS
+\IfFileExists{./ieeeconf.cls}{\localSPStrue}{\localSPSfalse}
+\iflocalSPS
+  \documentclass[9pt]{ieeeconf}
+\else
+  \documentclass[9pt,twocolumn,letterpaper]{extarticle}
+  \usepackage[left=.68in,right=.68in,top=.65in,bottom=1.04in,columnsep=.16in]{geometry}
+  \usepackage{mathptmx,etoolbox,titlesec}
+  \usepackage[font=footnotesize,labelfont=bf,labelsep=period]{caption}
+  \usepackage[hidelinks]{hyperref}
+  \pagestyle{empty}
+  \setlength{\parindent}{1em}
+  \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+  \setlength{\floatsep}{9pt}
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+  \titleformat{\section}{\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesection.}{.5em}{}
+  \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{.45em}{}
+  \titlespacing*{\section}{0pt}{9pt plus 1pt minus 1pt}{4pt}
+  \titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{3pt}
+  \makeatletter
+  \newcommand{\addauthor}[2]{\gdef\@author{#1}}
+  \newcommand{\addaffiliation}[2]{\gdef\athenainstitute{#2}}
+  \renewcommand{\maketitle}{\twocolumn[{\centering
+     \vspace*{2pt}{\fontsize{19}{22}\selectfont\@title\par}
+     \vskip 10pt{\fontsize{11}{13}\selectfont\itshape\@author\par}
+     \vskip 6pt{\fontsize{10}{12}\selectfont\athenainstitute\par}
+     \vskip 15pt}]}
+  \renewenvironment{abstract}{\par{\centering\fontsize{12}{14}\selectfont\bfseries Abstract\par}\vskip 4pt\noindent\ignorespaces}{\par\smallskip}
+  \makeatother
+\fi
+
+\usepackage[T1]{fontenc}
+\usepackage{etoolbox,bm,graphicx}
+\usepackage{siunitx}
+\robustify\bfseries
+\usepackage{booktabs}
+\usepackage{array,tabularx}
+\usepackage{xurl}
+% Flexible table columns; ragged-right avoids forced spacing in narrow cells.
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Use the normal serif family for technical identifiers; retain discretionary wrapping.
+\newcommand{\athenacode}[1]{{\rmfamily #1}}
+\AtBeginDocument{\urlstyle{same}}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[capitalize,nameinlink]{cleveref}
+\crefname{equation}{}{}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+
+
+\definecolor{athenaink}{RGB}{15,69,101}
+\definecolor{athenagrey}{RGB}{113,119,123}
+\newcommand{\bars}[2]{\textcolor{athenaink}{\rule{#1pt}{5.2pt}}\hspace{3pt}#2}
+\newcommand{\greybar}[2]{\textcolor{athenagrey}{\rule{#1pt}{5.2pt}}\hspace{3pt}#2}
+\setlength{\emergencystretch}{1em}
+\title{Project Athena: Online SSH Session Triage\\Under a Daily Review Budget}
+% Group byline pending confirmation of the individual author list and order.
+\addauthor{Project Athena Team}{1}
+\addaffiliation{1}{Department of Information Technology, Vishwakarma Institute of Technology, Pune, Maharashtra, India}
+
+\begin{document}
+\normalfont
+\maketitle
+\begin{abstract}
+An analyst who can inspect twenty Secure Shell (SSH) sessions per day must decide which connections deserve attention before the day's traffic is known. We study this decision in Project Athena, a self-hosted honeypot platform that ranks sessions as events arrive. On five simulated test days, retrospective selection by final priority recovered 50 of 52 sessions from previously unseen generator families. Online admission recovered 17. All 35 misses arrived after the queue filled. We therefore tested a schedule that releases five places every six hours on 25 further simulated days. Immediate and scheduled admission selected 91 and 92 of 247 new-family sessions, respectively, with 500 reviews each. The schedules disagreed on half their selections, and scheduling reduced early coverage of the eventual highest-priority sessions from 15.4\% to 13.2\%. A separate audit exposed a shortcut in the workload. A lookup on the first client version reproduced every test label. The experiments establish how capacity and arrival order affect Athena's decisions under controlled replay. They leave detection of malicious activity in operational traffic an open question.
+\end{abstract}
+
+\noindent\textbf{Index Terms---}SSH honeypots, security operations, anomaly detection, online selection, alert budgets, synthetic evaluation.
+
+\section{Introduction}
+\label{sec:intro}
+At the start of a shift, a security analyst sees a sequence of failed logins from an unfamiliar SSH client. An immediate alert gives the analyst a chance to inspect an active session. It also consumes time that may be needed for a later connection. By the end of the shift the system can rank every session with the benefit of its complete history. The analyst had to decide much earlier.
+
+Project Athena brings these two views of a honeypot together. Its collection pipeline preserves session events for investigation, while its triage engine updates a priority score as each connection develops. An analyst can revisit the evidence supporting a score in the console. A separate policy determines whether to spend one of a limited number of daily review places. This separation lets us ask which part of the system accounts for a missed opportunity.
+
+The distinction matters because a useful ranking can coexist with an ineffective admission policy. A score measured at session closure benefits from later events. A daily ranking also benefits from seeing later \emph{sessions}. The second advantage survives even if the model can score a connection perfectly at closure. Once an analyst has worked through a full queue, sorting it again cannot recover the time already spent.
+
+We examine three questions. First, how much of the novelty visible in a final ranking reaches the online queue? Second, if that queue fills early, does reserving capacity for later arrivals recover more novel sessions at the same cost? Third, what exactly do the synthetic labels reward? We answer the first question with a chronological replay, the second with a paired comparison on additional seeds, and the third with a single-field control. Together they identify two distinct limits on interpreting Athena's scores. The selection process changes which sessions receive attention, and the generator determines what a successful selection means.
+
+\section{Related work}
+\label{sec:related}
+\subsection{From alerts to investigations}
+Yang et al.~\cite{yang} distinguished successful attacks, unsuccessful attempts and benign triggers in an operational security operations centre (SOC). Their study illustrates why alert counts alone say little about the value of an investigation. For SSH logs, Abdollahi et al.~\cite{nod} use nested outlier detection to rank unusual sources within behavioural groups. Athena operates at a different granularity. It selects individual sessions and records how much evidence was available when each selection was made. A recurring family may still deserve investigation in practice.
+
+\subsection{Deciding from incomplete evidence}
+TEASER studies when a classifier can make a reliable decision from an incomplete time series~\cite{teaser}. In Athena, the sessions also compete for a common resource. The decision to accept one session can prevent another from entering the queue. Work on budget pacing in repeated auctions formalises a related problem of allocating a finite budget under changing demand~\cite{pacing}. We use a simple time schedule to test one proposed remedy for early exhaustion. We assume neither monetary valuations nor a known distribution of future arrivals.
+
+\subsection{Evaluation under temporal and feature bias}
+TESSERACT shows how time order and sample composition can distort security experiments~\cite{tesseract}. Chronological separation addresses only part of this problem. Even when a model sees no future records, a synthetic client identifier can encode the same distinction as the outcome. We therefore compare the detector with a direct test of whether a client version was present in the training window.
+
+\section{Athena system design}
+\label{sec:system}
+\subsection{Collection and analyst interface}
+Athena uses Cowrie to record SSH and Telnet interactions. Filebeat forwards structured events to Elasticsearch, where Kibana supports retrospective inspection. The second-generation service exposes session state through FastAPI and streams updates over a WebSocket to a Flutter console. Its offline adapter lets the team inspect recorded activity without exposing a service to the Internet. The evaluation described here feeds generated SSH event records directly to the Python scoring code. This design isolates scoring and admission from delivery delays, storage failures and display refreshes.
+
+\begin{table}[t]
+\caption{Information available at each decision in Athena.}
+\label{tab:path}
+\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{.22\columnwidth}YY@{}}
+\toprule
+Step & Evidence available & Output and use\\
+\midrule
+Update & Current event and earlier context & Session features up to the current event\\
+Score & Features and fitted references & Priority and component scores\\
+Nominate & Priority and earlier eligible scores & First qualifying event for this session\\
+Admit & Nomination, time and places used & One review or a discarded nomination\\
+Evaluate & Completed day and held-out labels & Ranking, queue yield and timing\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What a session reveals}
+A prefix is the part of a session observed through event $t$. The extractor tracks login velocity, distinct usernames, elapsed time and command count. It also describes gaps between events, repeated credential pairs, client rarity, command transitions and coarse activity stages. Keyed digests allow comparisons of identifiers without storing their original strings in the feature state. A missing typing signal has its own sentinel value. The priority function assigns it zero contribution.
+
+For example, a failed login can change the frequency and diversity features immediately. A later command can add evidence about activity stage. Neither the command nor the eventual session duration is available at the first login. \Cref{tab:path} distinguishes the moment when an observation enters the feature state from the moment when a reviewer can act on it.
+
+\subsection{Detector scores and campaign context}
+The four-feature baseline (B1) fits a 150-tree Isolation Forest~\cite{iforest}. The expanded forest (D1) fits 48 trees. The ensemble (D6) combines D1 with an oblique isolation forest, half-space trees, a standardised distance measure and local outlier factor. The first two alternatives draw on random hyperplane splits~\cite{eif} and streaming partition counts~\cite{hst}. The implementation uses a local detector bank so that the offline replay has no service dependencies.
+
+For a detector score $x$, let $x_j$ be the $j$th most recent reference value, with $j=0$ denoting the newest. Athena computes an empirical upper-tail score using at most $m=512$ values,
+\begin{equation}
+ p(x)=\frac{1+\sum_{j=0}^{m-1}2^{-j/128}\,\mathbf{1}[x_j\geq x]}
+                 {1+\sum_{j=0}^{m-1}2^{-j/128}} .
+ \label{eq:tail}
+\end{equation}
+Here $m$ is the number available up to the limit. The anomaly component $A_t$ averages $1-p(x)$ over the five detectors. This transformation puts their outputs on a common scale. It does not estimate the probability of compromise.
+
+A second component, $N_t$, measures how closely the session resembles earlier behaviour. A 48-coordinate MinHash signature summarises session tokens. Sixteen bands of three coordinates retrieve candidate groups. The system assigns maximum novelty when no candidate reaches 0.55 signature agreement. Otherwise novelty increases for weaker matches, younger groups and smaller groups. The index stores up to 512 representatives with a one-day inactivity limit. A group denotes similar observations, with no implication of common ownership.
+
+The priority $S_t$ combines anomaly, novelty, the non-negative typing fraction $T_t$ and a bounded activity-stage score $G_t$.
+\begin{equation}
+ S_t=0.50 A_t+0.25 N_t+0.10 T_t+0.15 G_t .
+ \label{eq:priority}
+\end{equation}
+These fixed weights express a design preference for unusual behaviour. The experiment tests the resulting ordering without fitting the weights to the evaluation labels.
+
+\section{Online admission and evaluation}
+\label{sec:experiment}
+\subsection{One nomination per session}
+A nomination is the first event at which a session qualifies for review. For the first 32 eligible observations of a test day, qualification requires $S_t\geq 0.65$. Thereafter Athena applies \cref{eq:tail} to the history of eligible priority scores and nominates when $p(S_t)\leq\alpha_t$. With $c_t$ equal to one for qualification and zero otherwise, feedback updates the threshold according to
+\begin{equation}
+ \alpha_{t+1}=\min\{1,\max\{0,\alpha_t+0.04(0.10-c_t)\}\}.
+ \label{eq:feedback}
+\end{equation}
+The initial value is 0.10, derived from a target of 20 places and an assumed 200 eligible observations. Multiple observations can come from one session. The feedback uses a separate history from the frozen detector references. A hard limit of 20 reviews per UTC day prevents overspending regardless of threshold behaviour.
+
+\subsection{Comparing two allocation rules}
+The immediate policy accepts the first 20 nominations. To test whether it spends capacity too quickly, we apply a second rule to the \emph{same} ordered nominations. The paced policy releases five places at midnight and five more at 06:00, 12:00 and 18:00 UTC. At hour $h$ its cumulative allowance is
+\begin{equation}
+ B(h)=5\left(1+\left\lfloor h/6\right\rfloor\right),\quad 0\le h<24 .
+ \label{eq:pace}
+\end{equation}
+Unused places carry forward within the day. A nomination is discarded if all currently available places are occupied. Neither rule retries rejected sessions. Both operate on the first qualifying event recorded by the uncapped replay. We checked for every test day that the first 20 nominations reproduce the original engine's admitted sessions and event positions. Pacing is an offline policy comparison, separate from the running service.
+
+We also count the novel sessions among the first 20 arrivals, among all nominations without a ceiling, and among the 20 highest final priorities. The first comparison needs no detector. The second measures the review cost of removing the limit. The last requires hindsight and serves only as a retrospective reference.
+
+\subsection{Synthetic workload and temporal separation}
+Each run contains 960 sessions over ten UTC days. Sessions start 15 minutes apart and never overlap. Each contains seven events drawn from a deterministic sequence of login observations, optional command activity and closure. A draw with probability 0.10 gives a session a fresh family. Other sessions cycle through twelve recurring families. We call the former \emph{novel} and the latter \emph{recurring}. A positive label therefore means membership in a newly generated family. It conveys no judgement about intent, operator identity or compromise.
+
+For each run we test on days six through ten. The expanding training windows contain 424, 520, 616, 712 and 808 sessions. Each fold reserves 48 sessions for validation, with a one-hour gap on either side. We use no validation or test labels to tune the models. The feature context advances in event order throughout the run, including observations in the gaps. Hence these gaps separate fitting windows but do not erase prior feature history.
+
+Fitting samples events one, two, four and closure. Batch detectors freeze after their first 128 training prefixes. Streaming components continue to learn during training. During each test day the detector parameters and reference ranks stay fixed, campaign representatives can expire, and admission feedback starts afresh. All seven prefixes are available for nomination. Neither family identifiers nor labels enter the feature dictionaries directly.
+
+\subsection{Outcomes and comparison plan}
+We average non-interpolated average precision (AP) across test days. At each distinct threshold, AP weights precision by the corresponding gain in recall. Ties at the top-20 cutoff follow arrival order. Queue yield counts admitted novel sessions. We report recall against all novel sessions and review precision against all occupied places.
+
+Early coverage measures agreement with the final top 20, $F_d$, on each day $d$. Let $e_i$ denote the first admitted event, with $e_i=\infty$ for a miss. Across $D$ days this gives
+\begin{equation}
+ E=\frac{1}{20D}\sum_{d=1}^{D}\sum_{i\in F_d}\mathbf{1}[e_i<4].
+ \label{eq:early}
+\end{equation}
+A recurring session can count towards $E$ if its final priority is high. We count early positives separately.
+
+The initial run used seed 19026. Inspection of its misses motivated the pacing experiment. We fixed the six-hour schedule and repeated the comparison with seeds 19027 through 19031, changing both the generated families and detector initialisation. We report these 25 additional test days separately. The first-event client lookup is a post hoc audit of the generator.
+
+\section{Results}
+\label{sec:results}
+\subsection{Retrospective ranking and early exhaustion}
+In the initial run, 52 of 480 held-out sessions were novel. \Cref{tab:rank} compares completed-session scores. The ensemble had the highest mean AP. Adding the other priority components reduced mean AP by 0.068 while leaving the top-20 yield unchanged. These two summaries measure different aspects of the ordering. Moving a positive lower within the first 20 can reduce AP without displacing it from the review list.
+
+\begin{table}[t]
+\caption{Completed-session ranking on the initial five test days. Intervals resample whole days 1,000 times. P@20 is mean daily precision at 20.}
+\label{tab:rank}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Score & Mean AP & 95\% interval & P@20\\
+\midrule
+Four features (B1) & 0.148 & 0.102--0.196 & 0.15\\
+Expanded forest (D1) & 0.705 & 0.615--0.782 & 0.47\\
+Rank ensemble (D6) & 0.908 & 0.836--0.973 & 0.50\\
+Final priority & 0.840 & 0.750--0.931 & 0.50\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The final priority lists contained 50 of the 52 positives. Immediate admission found 17 positives and used the remaining 83 places on recurring sessions. It reached 16 of the 100 eventual top-ranked sessions before event four, well below the initial target of 50. It admitted 83 of 428 recurring sessions (19.4\%), exceeding the 10\% target.
+
+All five queues filled between arrivals 35 and 38 of 96. Every one of the 35 missed positives arrived after the last place was taken. Removing the cap recovered 51 positives at a cost of 273 reviews. This left one positive that never qualified, so timing alone could not explain every miss. The pattern suggested a practical question. Would preserving some places until the afternoon improve the queue without increasing its size?
+
+\subsection{A later last alert brings little change in yield}
+Across 2,400 follow-up test sessions, 247 belonged to new families. Immediate admission exhausted its allowance at arrivals 36--42. Pacing moved exhaustion to arrivals 79--82. The number of positives arriving after the last place was taken fell from 150 to 44. Yet the two rules recovered nearly equal numbers of positives (\cref{tab:queue}).
+
+\begin{table}[t]
+\caption{Follow-up outcomes over 25 test days. Recall uses 247 novel sessions. Early coverage uses the 500 eventual top-20 places.}
+\label{tab:queue}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selection rule & Reviews & Novel & Recall & Early coverage\\
+\midrule
+First 20 arrivals & 500 & 59 & 23.9\% & ---\\
+Immediate & 500 & 91 & 36.8\% & 15.4\%\\
+Paced & 500 & 92 & 37.2\% & 13.2\%\\
+All nominations & 1,343 & 229 & 92.7\% & 37.4\%\\
+Final top 20 & 500 & 168 & 68.0\% & ---\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The overlap explains the near tie. The policies agreed on 250 selections containing 55 positives. Among the other 250 reviews per policy, immediate admission found 36 positives and pacing found 37. Thus, preserving places for later nominations also displaced early positives at almost the same rate. The result was an increase of one positive across 500 reviews, or 0.2 percentage points of review precision.
+
+\begin{figure}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lr@{\hspace{6pt}}l@{}}
+\toprule
+Selected sessions & Reviews & Novel sessions\\
+\midrule
+Both policies & 250 & \bars{91.67}{55}\\
+Immediate only & 250 & \greybar{60}{36}\\
+Paced only & 250 & \greybar{61.67}{37}\\
+\bottomrule
+\end{tabular}
+\caption{Partition of the 750 distinct sessions selected by either policy on the follow-up days. Each shared session counts once. The two exclusive groups account for the entire difference in yield.}
+\label{fig:exchange}
+\end{figure}
+
+Pacing yielded more positives on five days, the same number on nine and fewer on eleven. Its largest daily gain was five, while its largest loss was two. These uneven changes explain why the pooled count favours pacing even though the immediate rule won on more days. Of the 247 positives, the immediate rule admitted 82 before event four and pacing admitted 80. Early coverage of the final top 20 likewise declined, from 77 to 66 out of 500. \Cref{fig:exchange} shows why comparing the totals alone conceals substantial changes in who received attention.
+
+\subsection{Variation across runs}
+\Cref{tab:seeds} shows how strongly the initial results depended on the particular replay. Ensemble AP averaged 0.701 across follow-up days, down from 0.908 in the initial run. Mean priority AP fell from 0.840 to 0.622. In run 19028, pacing gained six positives. That gain alone exceeded the net difference across all five follow-up runs. These results give little reason to prefer a fixed six-hour schedule on the basis of total yield.
+
+\begin{table}[t]
+\caption{Follow-up by seed. Each row covers five test days. The last two columns count novel sessions admitted in 100 reviews.}
+\label{tab:seeds}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Seed & Novel & D6 AP & Priority AP & Immediate & Paced\\
+\midrule
+19027 & 52 & 0.631 & 0.592 & 19 & 17\\
+19028 & 37 & 0.715 & 0.609 & 11 & 17\\
+19029 & 62 & 0.561 & 0.532 & 24 & 23\\
+19030 & 45 & 0.801 & 0.703 & 15 & 16\\
+19031 & 51 & 0.798 & 0.673 & 22 & 19\\
+\midrule
+Pooled & 247 & 0.701 & 0.622 & 91 & 92\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{A single field exposes the generator}
+We asked whether a simple detector could recover the labels without modelling behaviour. For each fold, we collected the client versions observed at the first event of each training session. A test session qualified at its first event if its version was absent from this set. The set remained fixed throughout the test day. This control used neither the generator family field nor the label.
+
+The lookup selected precisely the 52 positives in the initial test and all 247 positives in the follow-up, with no recurring sessions selected. The daily cap never constrained this rule. The explanation lies in the generator. Each family receives a distinct client version. New families therefore reveal their novelty in a single field. A perfect score here demonstrates a property of the data construction.
+
+An ablation on the initial run supports this interpretation. Masking client rarity features reduced D1 AP from 0.705 to 0.365. Masking credential-related features yielded 0.508, whereas removing timing features raised AP to 0.815. These ablations change numeric inputs while retaining campaign tokens. They cannot establish how much information would remain if all family-linked identifiers varied independently of the label.
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Why later exhaustion can hide missed sessions}
+The initial trace suggests reserving afternoon capacity. The follow-up shows why the time of the last alert is a poor objective by itself. Pacing preserved capacity late in the day while periodically closing the queue earlier. In the follow-up, 150 of the immediate policy's 156 misses arrived after final exhaustion. Under pacing, only 44 of 155 misses occurred that late. The other 111 occurred while future places still existed. A dashboard that reports only daily utilisation and the last alert time would hide this change.
+
+An operational record should distinguish a session that never qualified from a nomination rejected by a temporary quota or by the final daily limit. It should retain the decision time, event count, score components and remaining capacity. That record would let a reviewer compare policies without reconstructing decisions from a session's final score.
+
+\subsection{What the measurements cover}
+A separate in-process benchmark processed 6,720 generated events at 624 events per second. Median processing time was 1.44\,ms per event and the 95th percentile was 2.67\,ms. Peak sampled process memory was 214.2\,MiB, including the evaluator. This benchmark exercised the online Python engine. It excluded Filebeat, Elasticsearch, network transport and rendering. It cannot establish the delay from a honeypot event to a visible alert.
+
+\subsection{Limits, ethics and reproducibility}
+All observations were generated. No connection originated from a public deployment, and no captured credentials or personal activity entered the experiment. The generator uses regular arrivals and short, non-overlapping sessions. Changing the seed varies family assignment and model initialisation together, so the observed spread cannot be attributed to either factor alone. The expanding folds also share training history. The intervals in \cref{tab:rank} describe five simulated days and do not quantify uncertainty across installations.
+
+\subsection{Uncertainty in the policy comparison}
+We treated each follow-up seed as one block to keep its five overlapping training histories together. Measured in additional novel sessions per 100 reviews, the paired differences for pacing were $-2$, $+6$, $-1$, $+1$ and $-3$. We enumerated all $5^5=3{,}125$ ordered resamples of five blocks with replacement. The mean difference was $+0.2$ and the central 95\% percentile interval was $[-2.2,3.2]$ novel sessions per 100 reviews. With five blocks this interval is descriptive. It captures sensitivity to the sampled seeds while leaving the generator and arrival schedule unchanged.
+
+\subsection{What a stronger test would change}
+The model and policy use different clocks. The detector sees prefixes, the threshold counts eligible events, and the budget counts sessions. A new arrival rate or session length distribution could change how often the threshold fires. The comparison also assumes every review costs one unit. Real investigations can vary substantially in duration. The observed one-session difference establishes neither superiority nor equivalence of the schedules.
+
+One informative test would assign common client versions to new families and unfamiliar versions to recurring families. Holding the session sequence fixed while changing only these identifiers would isolate the contribution of client rarity. A second experiment could keep the event content fixed while varying arrival times. Together these controls would distinguish changes in the ranking from changes in the competition for review places.
+
+The accompanying scripts reproduce the original and follow-up comparisons from six seeds using Python 3.11.9 and pinned dependencies. The daily records contain counts and summary scores. For any future field study, institutional review, data minimisation and a retention limit should precede collection. Independent reviewers would need to label investigation value separately from client novelty.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Athena's replay separates three questions that a single anomaly score cannot answer. Did the session look unusual at closure? Did it qualify while events were arriving? Was a review place available at that moment? Releasing places throughout the day delayed exhaustion but changed the follow-up yield by only one session in 500 reviews. It also reduced early coverage of the eventual highest priorities. The client-version control revealed a more fundamental constraint on interpretation. The current workload rewards recognition of a generator identifier. The next evaluation should vary client identity independently of behaviour, overlap sessions in time and assess queues against independently reviewed outcomes before drawing conclusions about operational detection.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{yang}
+L. Yang et al., ``True attacks, attack attempts, or benign triggers? An empirical measurement of network alerts in a security operations center,'' in \emph{Proc. 33rd USENIX Security Symp.}, 2024, pp.~1525--1542.
+
+\bibitem{nod}
+G. Abdollahi, H. Asadi, and R. Ricci, ``NOD: Uncovering intense attackers' behavior through nested outlier detection from SSH logs,'' Univ. of Utah, 2026. [Online]. Available: \url{https://www.flux.utah.edu/paper/abdollahi-prism26/paper.pdf}
+
+\bibitem{teaser}
+P. Sch\"afer and U. Leser, ``TEASER: Early and accurate time series classification,'' 2019, arXiv:1908.03405.
+
+\bibitem{pacing}
+S. Balseiro, R. Kumar, V. Mirrokni, B. Sivan, and D. Wang, ``Robust budget pacing with a single sample,'' in \emph{Proc. 40th Int. Conf. Machine Learning}, vol.~202, 2023, pp.~1636--1659.
+
+\bibitem{tesseract}
+F. Pendlebury, F. Pierazzi, R. Jordaney, J. Kinder, and L. Cavallaro, ``TESSERACT: Eliminating experimental bias in malware classification across space and time,'' in \emph{Proc. 28th USENIX Security Symp.}, 2019, pp.~729--746.
+
+\bibitem{iforest}
+F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc. 8th IEEE Int. Conf. Data Mining}, 2008, pp.~413--422, doi: 10.1109/ICDM.2008.17.
+
+\bibitem{eif}
+S. Hariri, M. Carrasco Kind, and R. J. Brunner, ``Extended isolation forest,'' 2018, arXiv:1811.02141.
+
+\bibitem{hst}
+S. C. Tan, K. M. Ting, and F. T. Liu, ``Fast anomaly detection for streaming data,'' in \emph{Proc. 22nd Int. Joint Conf. Artificial Intelligence}, 2011, pp.~1511--1516.
+\end{thebibliography}
+\end{document}

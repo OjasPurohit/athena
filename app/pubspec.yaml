@@ -1,0 +1,30 @@
+name: athena_console
+description: Athena triage and session investigation.
+publish_to: none
+version: 2.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.0.0
+  web_socket_channel: ^3.0.3
+  http: ^1.6.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/classroom.json
+    - assets/LICENSE-Roboto.txt
+  fonts:
+    - family: Athena
+      fonts:
+        - asset: assets/Roboto-Regular.ttf
+        - asset: assets/Roboto-Bold.ttf
+          weight: 700
+    - family: Ledger
+      fonts:
+        - asset: assets/RobotoMono-Regular.ttf

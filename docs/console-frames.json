@@ -1,0 +1,27 @@
+{
+  "environment": "Windows release, hidden runner, synthetic fixture update path",
+  "dart_entry_to_first_raster_ms": 873,
+  "samples": 2800,
+  "elapsed_ms": 14001,
+  "frame_window_seconds": 10,
+  "frames": 661,
+  "over_16ms": 0,
+  "p95_total_span_us": 8537,
+  "rss_every_200_updates": [
+    220098560,
+    220356608,
+    213282816,
+    220430336,
+    213221376,
+    213217280,
+    219246592,
+    217542656,
+    217477120,
+    219316224,
+    216784896,
+    217636864,
+    216784896,
+    217702400
+  ],
+  "retained_events": 500
+}

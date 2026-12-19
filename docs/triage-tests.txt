@@ -1,0 +1,27 @@
+test_budget_and_reset (test_engine.Checks.test_budget_and_reset) ... ok
+test_dense_prefix_retains_events_and_throttles_learning (test_engine.Checks.test_dense_prefix_retains_events_and_throttles_learning) ... ok
+test_duplicates_late_events_and_bounds (test_engine.Checks.test_duplicates_late_events_and_bounds) ... ok
+test_features_and_privacy (test_engine.Checks.test_features_and_privacy) ... ok
+test_fixture_contract_and_membership (test_engine.Checks.test_fixture_contract_and_membership) ... ok
+test_order_and_eviction (test_engine.Checks.test_order_and_eviction) ... ok
+test_paths_reproduce_sklearn (test_engine.Checks.test_paths_reproduce_sklearn) ... ok
+test_prequential_and_explanations (test_engine.Checks.test_prequential_and_explanations) ... ok
+test_raw_stream_no_derived_index_or_secrets (test_engine.Checks.test_raw_stream_no_derived_index_or_secrets) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.854s
+
+OK
+test_blocked_socket_coalesces_and_resyncs (test_contract.Bounds.test_blocked_socket_coalesces_and_resyncs) ... ok
+test_dedup_properties (test_contract.Bounds.test_dedup_properties) ... ok
+test_lag_and_limits (test_contract.Bounds.test_lag_and_limits) ... ok
+test_rate (test_contract.Bounds.test_rate) ... ok
+test_configuration_and_summary (test_contract.Contract.test_configuration_and_summary) ... ok
+test_every_operation (test_contract.Contract.test_every_operation) ... ok
+test_live_adapter (test_contract.Contract.test_live_adapter) ... ok
+test_ws (test_contract.Contract.test_ws) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.973s
+
+OK

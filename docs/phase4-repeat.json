@@ -1,0 +1,28 @@
+{
+  "runs": [
+    "20261219_113409",
+    "20261219_113645"
+  ],
+  "seed": 19026,
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cores": 16,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    }
+  },
+  "matched_sections": {
+    "fixture_sha256": "b249a84baa417268b1c9570f2913284ae778bdc2a2aa414defbc891e4bb8cd5e",
+    "cross_validation": "a258f61b87bc42fc869b1c4e64338dd75095a7c1939a1654e5b15acd8e310d2a",
+    "ablations": "cc0192a5758ec0acc63f109ee532287a36bb56ee55d4169794a152cb7c19e3c2",
+    "budget": "4cbcf8ba98b1cbb63279c0eacd73c17bc88118036dcbd6401e6c10a811f26590",
+    "flag_latency": "10fc248b069cbc370715809ae960ef0965eb180b8a46a1f5b0e3005a967117bc",
+    "campaign_awareness": "b28bcfb4468c3e8aafecd23410167d0e8e9d8108b1f86d779c9ec3f88ac54ac2"
+  },
+  "excluded_from_equality": "Process RSS, clock timings, dated run identifiers and plots"
+}

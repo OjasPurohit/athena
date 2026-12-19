@@ -1,0 +1,13 @@
+test_blocked_socket_coalesces_and_resyncs (test_contract.Bounds.test_blocked_socket_coalesces_and_resyncs) ... ok
+test_dedup_properties (test_contract.Bounds.test_dedup_properties) ... ok
+test_lag_and_limits (test_contract.Bounds.test_lag_and_limits) ... ok
+test_rate (test_contract.Bounds.test_rate) ... ok
+test_configuration_and_summary (test_contract.Contract.test_configuration_and_summary) ... ok
+test_every_operation (test_contract.Contract.test_every_operation) ... ok
+test_live_adapter (test_contract.Contract.test_live_adapter) ... ok
+test_ws (test_contract.Contract.test_ws) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.815s
+
+OK

@@ -1,0 +1,5 @@
+python -m api.v2.export --check    PASS
+python app/tool/generate.py --check    PASS
+python -m pytest tests/triage tests/v2 tests/eval -q --disable-warnings --tb=short
+.......................                                                  [100%]
+23 passed in 8.01s

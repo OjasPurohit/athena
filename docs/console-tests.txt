@@ -1,0 +1,25 @@
+00:00 +0: loading test/transport_test.dart
+00:00 +0: test/transport_test.dart: loopback HTTP + socket handshake, labelled replay, scope check and updates
+00:04 +1: loading test/widget_test.dart
+00:05 +1: test/widget_test.dart: (setUpAll)
+00:05 +1: test/widget_test.dart: origin policy
+00:05 +2: test/widget_test.dart: text contrast on panels
+00:05 +3: test/widget_test.dart: recorded replay round trip
+00:05 +4: test/widget_test.dart: Command Center 1366.0
+00:06 +5: test/widget_test.dart: Session Investigator 1366.0
+00:06 +6: test/widget_test.dart: Campaigns 1366.0
+00:06 +7: test/widget_test.dart: Model Lab 1366.0
+00:06 +8: test/widget_test.dart: Red-Team Console 1366.0
+00:07 +9: test/widget_test.dart: Replay 1366.0
+00:07 +10: test/widget_test.dart: Sources 1366.0
+00:07 +11: test/widget_test.dart: Settings 1366.0
+00:07 +12: test/widget_test.dart: Command Center 390.0
+00:07 +13: test/widget_test.dart: Session Investigator 390.0
+00:07 +14: test/widget_test.dart: Campaigns 390.0
+00:07 +15: test/widget_test.dart: Model Lab 390.0
+00:07 +16: test/widget_test.dart: Red-Team Console 390.0
+00:07 +17: test/widget_test.dart: Replay 390.0
+00:08 +18: test/widget_test.dart: Sources 390.0
+00:08 +19: test/widget_test.dart: Settings 390.0
+00:08 +20: test/widget_test.dart: (tearDownAll)
+00:08 +20: All tests passed!

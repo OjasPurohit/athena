@@ -11,6 +11,7 @@ build/
 .eggs/
 *.whl
 .venv/
+.venv-v2/
 venv/
 env/
 .env
@@ -18,12 +19,10 @@ env/
 # ML Model (auto-regenerated on run)
 ml/isolation_forest.joblib
 
-# Node / Dashboard
-dashboard/node_modules/
-dashboard/dist/
-dashboard/.vite/
-dashboard/screenshot.mjs
-
+# Local field data and private records
+*.jsonl
+*.tar
+*.gz
 # Docker / Data volumes
 data/
 logs/
@@ -47,7 +46,14 @@ Thumbs.db
 .env.*.local
 
 # Test / scratch artifacts
+.pytest_cache/
 scratch/
 __test__/
 *.tmp
 *.bak
+
+# Generated evaluation outputs (source and paper artifacts remain tracked)
+eval/results*/
+eval/reverification-*/
+labels.jsonl
+app/test/failures/

@@ -1,0 +1,19 @@
+filebeat.inputs:
+  - type: filestream
+    id: athena-local-cowrie
+    paths: ["/var/log/athena/log/cowrie/cowrie.json*"]
+    exclude_files: ['\.gz$']
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+          overwrite_keys: false
+setup.ilm.enabled: false
+setup.template.enabled: false
+monitoring.enabled: false
+output.elasticsearch:
+  hosts: ["http://store:9200"]
+  api_key: "${WRITER_KEY}"
+  index: "cowrie-logs-local-%{+yyyy.MM.dd}"
+logging.level: warning
+logging.to_files: false

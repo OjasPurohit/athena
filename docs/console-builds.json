@@ -1,0 +1,12 @@
+{
+  "Athena-Windows-x64": {
+    "bytes": 30957208,
+    "compressed_bytes": 12798750,
+    "sha256": "3704c545bb42edf375247e45438ced43ad4279c634a322f1d5061b102f59bc25"
+  },
+  "Athena-Web": {
+    "bytes": 45309559,
+    "compressed_bytes": 15292624,
+    "sha256": "8096d0e4e93b6febda6c70788baaab00e2fdf25913c30ea8716780564e3bf040"
+  }
+}

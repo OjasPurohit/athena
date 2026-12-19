@@ -1,0 +1,26 @@
+{
+  "Athena-Triage-Windows-x64.zip": {
+    "bytes": 12815655,
+    "files": 19,
+    "sha256": "4a882907565c529802eeb99d649047d54acd7ea0aa9515238db12677337f13b4",
+    "crc": "passed",
+    "required": [
+      "Athena.exe",
+      "data/app.so",
+      "data/flutter_assets/assets/classroom.json",
+      "flutter_windows.dll"
+    ]
+  },
+  "Athena-Triage-Web.zip": {
+    "bytes": 15300754,
+    "files": 47,
+    "sha256": "e8759bfa9ea3c3b8edd8851120e25cd35ad98d0864093132ae7187c0d0e4695b",
+    "crc": "passed",
+    "required": [
+      "index.html",
+      "main.dart.js",
+      "main.dart.wasm",
+      "assets/assets/classroom.json"
+    ]
+  }
+}

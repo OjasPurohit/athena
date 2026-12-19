@@ -1,0 +1,970 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "title": "Day",
+          "type": "string"
+        },
+        "remaining": {
+          "title": "Remaining",
+          "type": "integer"
+        },
+        "target": {
+          "title": "Target",
+          "type": "integer"
+        },
+        "used": {
+          "title": "Used",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "day",
+        "target",
+        "used",
+        "remaining"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "BudgetFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "budget_update",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "budget"
+      ],
+      "title": "BudgetFrame",
+      "type": "object"
+    },
+    "Campaign": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "first_seen": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "last_seen": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Last Seen",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "LIVE",
+            "SYNTHETIC",
+            "OFFLINE"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "members",
+        "fingerprint",
+        "first_seen",
+        "last_seen",
+        "source"
+      ],
+      "title": "Campaign",
+      "type": "object"
+    },
+    "CampaignFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign": {
+          "$ref": "#/$defs/Campaign"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "campaign_update",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "campaign"
+      ],
+      "title": "CampaignFrame",
+      "type": "object"
+    },
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "priority": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "number"
+        },
+        "priority_rank": {
+          "title": "Priority Rank",
+          "type": "integer"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "priority_rank",
+        "reasons"
+      ],
+      "title": "Entry",
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "error",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "detail"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "ip": {
+          "title": "Ip",
+          "type": "string"
+        },
+        "ip_display": {
+          "enum": [
+            "hashed",
+            "masked",
+            "raw"
+          ],
+          "title": "Ip Display",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "LIVE",
+            "SYNTHETIC",
+            "OFFLINE"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "session_id",
+        "ts",
+        "kind",
+        "source",
+        "ip_display",
+        "ip"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "EventFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/Event"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "event",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "event"
+      ],
+      "title": "EventFrame",
+      "type": "object"
+    },
+    "Features": {
+      "additionalProperties": false,
+      "properties": {
+        "command_count": {
+          "title": "Command Count",
+          "type": "integer"
+        },
+        "failed_login_count": {
+          "title": "Failed Login Count",
+          "type": "integer"
+        },
+        "login_attempts_per_min": {
+          "title": "Login Attempts Per Min",
+          "type": "number"
+        },
+        "session_duration": {
+          "title": "Session Duration",
+          "type": "number"
+        },
+        "unique_usernames": {
+          "title": "Unique Usernames",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "login_attempts_per_min",
+        "unique_usernames",
+        "session_duration",
+        "command_count",
+        "failed_login_count"
+      ],
+      "title": "Features",
+      "type": "object"
+    },
+    "Heartbeat": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "heartbeat",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type"
+      ],
+      "title": "Heartbeat",
+      "type": "object"
+    },
+    "Hello": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "const": "2",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "resume_from_seq": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resume From Seq"
+        },
+        "token": {
+          "maxLength": 256,
+          "minLength": 32,
+          "title": "Token",
+          "type": "string"
+        },
+        "type": {
+          "const": "hello",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "protocol_version",
+        "token"
+      ],
+      "title": "Hello",
+      "type": "object"
+    },
+    "Reason": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "high",
+            "low"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight"
+        }
+      },
+      "required": [
+        "feature",
+        "direction"
+      ],
+      "title": "Reason",
+      "type": "object"
+    },
+    "ScoreFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "scores": {
+          "$ref": "#/$defs/Scores"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "model_scores",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "scores"
+      ],
+      "title": "ScoreFrame",
+      "type": "object"
+    },
+    "Scores": {
+      "additionalProperties": false,
+      "properties": {
+        "detectors": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detectors"
+        },
+        "legacy_composite": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Legacy Composite"
+        },
+        "rule_triggered": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rule Triggered"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "tail_ranks": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tail Ranks"
+        }
+      },
+      "required": [
+        "session_id",
+        "legacy_composite",
+        "rule_triggered"
+      ],
+      "title": "Scores",
+      "type": "object"
+    },
+    "Session": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Campaign Id"
+        },
+        "campaign_novelty": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Campaign Novelty"
+        },
+        "events_seen": {
+          "title": "Events Seen",
+          "type": "integer"
+        },
+        "features": {
+          "$ref": "#/$defs/Features"
+        },
+        "first_seen": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "flag_latency_events": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flag Latency Events"
+        },
+        "flag_latency_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flag Latency Seconds"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "ip": {
+          "title": "Ip",
+          "type": "string"
+        },
+        "ip_display": {
+          "enum": [
+            "hashed",
+            "masked",
+            "raw"
+          ],
+          "title": "Ip Display",
+          "type": "string"
+        },
+        "last_seen": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Last Seen",
+          "type": "string"
+        },
+        "p_value": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Value"
+        },
+        "prefix_features": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefix Features"
+        },
+        "priority": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "number"
+        },
+        "priority_swings": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Priority Swings"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "scores": {
+          "$ref": "#/$defs/Scores"
+        },
+        "source": {
+          "enum": [
+            "LIVE",
+            "SYNTHETIC",
+            "OFFLINE"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "closed",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "source",
+        "first_seen",
+        "last_seen",
+        "events_seen",
+        "ip_display",
+        "ip",
+        "features",
+        "scores",
+        "priority",
+        "reasons",
+        "campaign_id"
+      ],
+      "title": "Session",
+      "type": "object"
+    },
+    "SessionFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "session": {
+          "$ref": "#/$defs/Session"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "session_update",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "session"
+      ],
+      "title": "SessionFrame",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "events": {
+          "title": "Events",
+          "type": "integer"
+        },
+        "queue": {
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "title": "Queue",
+          "type": "array"
+        },
+        "replay_running": {
+          "title": "Replay Running",
+          "type": "boolean"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "sessions": {
+          "title": "Sessions",
+          "type": "integer"
+        },
+        "source": {
+          "enum": [
+            "LIVE",
+            "SYNTHETIC",
+            "OFFLINE"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "sessions",
+        "events",
+        "queue",
+        "budget",
+        "replay_running",
+        "seq"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "StateFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Snapshot"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "snapshot",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "snapshot"
+      ],
+      "title": "StateFrame",
+      "type": "object"
+    },
+    "TriageFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "queue": {
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "title": "Queue",
+          "type": "array"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "triage_update",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "queue"
+      ],
+      "title": "TriageFrame",
+      "type": "object"
+    },
+    "Welcome": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "seq_now": {
+          "title": "Seq Now",
+          "type": "integer"
+        },
+        "server_version": {
+          "title": "Server Version",
+          "type": "string"
+        },
+        "ts": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Ts",
+          "type": "string"
+        },
+        "type": {
+          "const": "welcome",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "type",
+        "server_version",
+        "seq_now"
+      ],
+      "title": "Welcome",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Hello"
+    },
+    {
+      "discriminator": {
+        "mapping": {
+          "budget_update": "#/$defs/BudgetFrame",
+          "campaign_update": "#/$defs/CampaignFrame",
+          "error": "#/$defs/Error",
+          "event": "#/$defs/EventFrame",
+          "heartbeat": "#/$defs/Heartbeat",
+          "model_scores": "#/$defs/ScoreFrame",
+          "session_update": "#/$defs/SessionFrame",
+          "snapshot": "#/$defs/StateFrame",
+          "triage_update": "#/$defs/TriageFrame",
+          "welcome": "#/$defs/Welcome"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Welcome"
+        },
+        {
+          "$ref": "#/$defs/StateFrame"
+        },
+        {
+          "$ref": "#/$defs/EventFrame"
+        },
+        {
+          "$ref": "#/$defs/SessionFrame"
+        },
+        {
+          "$ref": "#/$defs/TriageFrame"
+        },
+        {
+          "$ref": "#/$defs/CampaignFrame"
+        },
+        {
+          "$ref": "#/$defs/BudgetFrame"
+        },
+        {
+          "$ref": "#/$defs/ScoreFrame"
+        },
+        {
+          "$ref": "#/$defs/Heartbeat"
+        },
+        {
+          "$ref": "#/$defs/Error"
+        }
+      ]
+    }
+  ]
+}

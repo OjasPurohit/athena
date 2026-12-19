@@ -1,0 +1,143 @@
+{
+  "source": "SYNTHETIC isolated engine; no network or external services",
+  "status": "completed",
+  "started_utc": "2026-12-19T11:38:12.001772+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "requested_duration_seconds": 120.0,
+  "sample_interval_seconds": 10.0,
+  "events": 72674,
+  "samples": [
+    {
+      "elapsed_seconds": 10.005,
+      "rss_bytes": 163966976,
+      "events": 6580,
+      "sessions_started": 940,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 6580,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 20.005,
+      "rss_bytes": 164773888,
+      "events": 12698,
+      "sessions_started": 1814,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 30.006,
+      "rss_bytes": 164900864,
+      "events": 18928,
+      "sessions_started": 2704,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 40.016,
+      "rss_bytes": 165494784,
+      "events": 25039,
+      "sessions_started": 3577,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 50.02,
+      "rss_bytes": 165548032,
+      "events": 31227,
+      "sessions_started": 4461,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 511
+    },
+    {
+      "elapsed_seconds": 60.022,
+      "rss_bytes": 165490688,
+      "events": 37296,
+      "sessions_started": 5328,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 70.027,
+      "rss_bytes": 165490688,
+      "events": 42994,
+      "sessions_started": 6142,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 80.029,
+      "rss_bytes": 165490688,
+      "events": 48888,
+      "sessions_started": 6984,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 90.044,
+      "rss_bytes": 165715968,
+      "events": 54768,
+      "sessions_started": 7824,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 100.052,
+      "rss_bytes": 165715968,
+      "events": 60858,
+      "sessions_started": 8694,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 110.058,
+      "rss_bytes": 165720064,
+      "events": 66801,
+      "sessions_started": 9543,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    },
+    {
+      "elapsed_seconds": 120.003,
+      "rss_bytes": 165724160,
+      "events": 72674,
+      "sessions_started": 10382,
+      "active_sessions": 64,
+      "campaigns": 32,
+      "event_ids": 8192,
+      "lsh_buckets": 512
+    }
+  ],
+  "bounds": {
+    "active_sessions": 64,
+    "campaigns": 32,
+    "event_ids": 8192,
+    "lsh_buckets": 512
+  },
+  "last_write_utc": "2026-12-19T11:40:12.007148+00:00",
+  "finished_utc": "2026-12-19T11:40:12.009375+00:00",
+  "elapsed_seconds": 120.00601029999962,
+  "recent_rss_range_bytes": 233472,
+  "interpretation": "Bounded data-structure sizes are asserted throughout. RSS is reported as an operating-system measurement; a two-hour flat or declining trend is evidence against unbounded growth, not a proof that Python's allocator never retains arenas."
+}

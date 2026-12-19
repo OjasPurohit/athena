@@ -1,0 +1,86 @@
+name: athena-local5
+x-common: &common
+  restart: "no"
+  pull_policy: never
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  pids_limit: 256
+  logging:
+    driver: local
+    options: {max-size: "8m", max-file: "3"}
+services:
+  sensor:
+    <<: *common
+    image: ${SENSOR_IMAGE:?lock a local Cowrie digest}
+    networks: [sensor_only]
+    ports: ["127.0.0.1:12222:2222"]
+    cpus: 0.75
+    mem_limit: 384m
+    environment:
+      COWRIE_TELNET_ENABLED: "no"
+      COWRIE_SSH_ENABLED: "yes"
+    volumes:
+      - telemetry:/cowrie/cowrie-git/var
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(not any(':08AE ' in line and line.split()[3]=='0A' for line in open('/proc/net/tcp')))"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+  store:
+    <<: *common
+    image: ${STORE_IMAGE:?lock a local Elasticsearch digest}
+    networks: [storage_only]
+    ports: ["127.0.0.1:19200:9200"]
+    user: "1000:0"
+    cpus: 2.0
+    mem_limit: 2g
+    pids_limit: 1024
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.autoconfiguration.enabled: "false"
+      xpack.security.http.ssl.enabled: "false"
+      ingest.geoip.downloader.enabled: "false"
+      ES_JAVA_OPTS: "-Xms768m -Xmx768m"
+      ELASTIC_PASSWORD_FILE: /run/secrets/password
+    volumes: ["indexdata:/usr/share/elasticsearch/data"]
+    secrets: [password]
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9200/) = 401"]
+      interval: 10s
+      start_period: 60s
+      timeout: 4s
+      retries: 10
+  shipper:
+    <<: *common
+    image: ${SHIPPER_IMAGE:?lock a local Filebeat digest}
+    networks: [storage_only]
+    cpus: 0.5
+    mem_limit: 256m
+    user: "0:0"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ['export WRITER_KEY="$$(cat /run/secrets/writer)"; exec filebeat -e --strict.perms=false']
+    depends_on:
+      store: {condition: service_healthy}
+    volumes:
+      - telemetry:/var/log/athena:ro
+      - registry:/usr/share/filebeat/data
+      - ./filebeat.local.yml:/usr/share/filebeat/filebeat.yml:ro
+    secrets: [writer]
+    healthcheck:
+      test: ["CMD-SHELL", "export WRITER_KEY=$$(cat /run/secrets/writer); filebeat test output --strict.perms=false >/dev/null"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+secrets:
+  password: {file: ./.private/password}
+  writer: {file: ./.private/writer}
+networks:
+  sensor_only: {internal: true}
+  storage_only: {internal: true}
+volumes:
+  indexdata: {}
+  telemetry: {}
+  registry: {}

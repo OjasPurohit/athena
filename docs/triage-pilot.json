@@ -1,0 +1,153 @@
+{
+  "source": "SYNTHETIC ONLY",
+  "seed": 712,
+  "utc": "2026-12-18T17:53:02.203561+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.15.3",
+    "psutil": "7.2.2"
+  },
+  "clusters": {
+    "n": 180,
+    "exact": {
+      "seconds": 0.3129403999992064,
+      "peak_python_bytes": 1339776,
+      "clusters": 12
+    },
+    "lsh": {
+      "seconds": 0.020000299999082927,
+      "peak_python_bytes": 130394,
+      "clusters": 12,
+      "ari": 1.0,
+      "nmi": 1.0
+    },
+    "username_jaccard": {
+      "seconds": 0.06076830000165501,
+      "peak_python_bytes": 1335832,
+      "clusters": 12,
+      "ari": 1.0,
+      "nmi": 1.0
+    }
+  },
+  "budgets": {
+    "target": 10,
+    "per_day": 200,
+    "shift_day": 4,
+    "daily": [
+      {
+        "day": 0,
+        "adaptive": 10,
+        "fixed": 4,
+        "percentile": 4,
+        "evt": 4
+      },
+      {
+        "day": 1,
+        "adaptive": 10,
+        "fixed": 4,
+        "percentile": 12,
+        "evt": 10
+      },
+      {
+        "day": 2,
+        "adaptive": 10,
+        "fixed": 4,
+        "percentile": 15,
+        "evt": 14
+      },
+      {
+        "day": 3,
+        "adaptive": 8,
+        "fixed": 3,
+        "percentile": 12,
+        "evt": 12
+      },
+      {
+        "day": 4,
+        "adaptive": 10,
+        "fixed": 104,
+        "percentile": 124,
+        "evt": 129
+      },
+      {
+        "day": 5,
+        "adaptive": 10,
+        "fixed": 93,
+        "percentile": 24,
+        "evt": 27
+      },
+      {
+        "day": 6,
+        "adaptive": 10,
+        "fixed": 106,
+        "percentile": 7,
+        "evt": 9
+      },
+      {
+        "day": 7,
+        "adaptive": 10,
+        "fixed": 94,
+        "percentile": 3,
+        "evt": 5
+      }
+    ],
+    "mean_absolute_error": {
+      "fixed": 47.75,
+      "percentile": 19.125,
+      "evt": 19.25,
+      "adaptive": 0.25
+    }
+  },
+  "prefixes": {
+    "validation": {
+      "seed": 712,
+      "rank_agreement": {
+        "24": 0.8913468019418683,
+        "48": 0.9799351838573677
+      },
+      "trees": 48
+    },
+    "input_events": 10500,
+    "observed_sessions": 1400,
+    "warmup_sessions": 100,
+    "median_ms": 1.6227000014623627,
+    "p95_ms": 3.67555499942682,
+    "rss_every_150_sessions": [
+      165617664,
+      166379520,
+      167632896,
+      168321024,
+      169279488,
+      170266624,
+      171225088,
+      171896832,
+      172511232,
+      173477888
+    ],
+    "active": 64,
+    "campaigns": 32,
+    "seen": 8192,
+    "evictions": 1436,
+    "bucket_count": 512,
+    "admitted": 0,
+    "admitted_before_first_command_in_top100": 0,
+    "median_events": null,
+    "median_seconds": null,
+    "sessions_with_quarter_point_swing": 705,
+    "top100_overlap": {
+      "(0.5, 0.25, 0.1, 0.15)": 1.0,
+      "(0.7, 0.1, 0.1, 0.1)": 0.69,
+      "(0.3, 0.5, 0.1, 0.1)": 1.0
+    },
+    "perturbation": {
+      "n": 140,
+      "mean_top_change": 0.010591081228258602,
+      "mean_random_change": 0.006975091380979044,
+      "top_wins": 0.65
+    }
+  },
+  "elapsed_seconds": 21.821252400000958
+}
