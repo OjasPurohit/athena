@@ -65,7 +65,9 @@ def view(store, mode, monitor):
     state.update(source=store.source,mode=mode,events=sum(s.events_seen for s in sessions),
                  alerts=sum(s.flag_latency_events is not None for s in sessions),
                  rows=[dict(id=s.id[:8],events=s.events_seen,priority=round(s.priority,3),
-                            flag=s.flag_latency_events,state=s.state)
+                            flag=s.flag_latency_events,state=s.state,
+                              adaptive=(s.scores.detectors or {}).get("Adaptive engagement"),
+                              trained=(s.scores.detectors or {}).get("Synthetic ML"))
                        for s in sorted(sessions,key=lambda s:-s.priority)[:8]])
     return state
 
@@ -84,7 +86,16 @@ def playback(store):
     names={}
     scenarios=("Baseline", "Long gaps", "Irregular timing", "New sequence",
                "Changed order", "Client change")
+    started=set()
     for row in demo_rows():
+        # Demo fixtures start at login. Simulate connection timing for the
+        # shadow predictor only, without editing the historical detector replay.
+        if row["eventid"]=="cowrie.login.failed" and row["session"] not in started:
+            started.add(row["session"])
+            delay={"local-0":.4,"local-1":5.,"local-4":1.8}[row["session"]]
+            store.shadow.observe(store.digest("session:"+row["session"]),
+                                 store.digest("ip:"+row["src_ip"]),"cowrie.session.connect",
+                                 parse_time(row["timestamp"]).timestamp()-delay)
         session=receive(store,row)
         if session:
             names[session.id[:8]]=scenarios[int(row["session"].split("-")[-1])]

@@ -1,0 +1,36 @@
+{
+  "features": [
+    "log_delay",
+    "position",
+    "success",
+    "hour_sin",
+    "hour_cos",
+    "log_source_support",
+    "source_rate",
+    "context_rate",
+    "joint_rate",
+    "recent_rate",
+    "log_recent_support"
+  ],
+  "weights": [
+    -0.6748799416045043,
+    0.0011465299796208285,
+    0.5900913711928082,
+    0.1455612354642162,
+    0.029294943954635368,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "intercept": -1.7267476888160542,
+  "training": "synthetic only",
+  "seed": 19033,
+  "examples": 200000,
+  "sklearn": "1.9.1",
+  "calibration_seed": 19037,
+  "calibration_count": 10000,
+  "offset": -1.5102831564186654
+}

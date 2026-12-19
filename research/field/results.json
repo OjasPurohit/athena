@@ -1,0 +1,673 @@
+{
+  "Boiko_engagement": {
+    "sessions": 137506,
+    "active_days": 11,
+    "warmup_days": 4,
+    "fit": 1433,
+    "fit_positives": 30,
+    "eligible": 4689,
+    "models": {
+      "Adaptive": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 74,
+        "hits": 8,
+        "top_hits": 6,
+        "top_slots": 111,
+        "mean_day_ap": 0.13640533095698276,
+        "ap_days": 5,
+        "precision": 0.10810810810810811,
+        "recall": 0.09302325581395349,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          7,
+          0
+        ]
+      },
+      "FIFO": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 111,
+        "hits": 5,
+        "top_hits": 5,
+        "top_slots": 111,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": 0.04504504504504504,
+        "recall": 0.05813953488372093,
+        "adaptive_day_wins_ties_losses": [
+          2,
+          5,
+          0
+        ]
+      },
+      "Forest": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 71,
+        "hits": 7,
+        "top_hits": 5,
+        "top_slots": 111,
+        "mean_day_ap": 0.14426484337519535,
+        "ap_days": 5,
+        "precision": 0.09859154929577464,
+        "recall": 0.08139534883720931,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          5,
+          1
+        ]
+      },
+      "Isolation": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 72,
+        "hits": 6,
+        "top_hits": 8,
+        "top_slots": 111,
+        "mean_day_ap": 0.10157952378827455,
+        "ap_days": 5,
+        "precision": 0.08333333333333333,
+        "recall": 0.06976744186046512,
+        "adaptive_day_wins_ties_losses": [
+          2,
+          4,
+          1
+        ]
+      },
+      "Logistic": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 72,
+        "hits": 7,
+        "top_hits": 7,
+        "top_slots": 111,
+        "mean_day_ap": 0.14618534960510393,
+        "ap_days": 5,
+        "precision": 0.09722222222222222,
+        "recall": 0.08139534883720931,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          5,
+          1
+        ]
+      },
+      "Random": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": null,
+        "hits": null,
+        "top_hits": 4,
+        "top_slots": 111,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": null,
+        "recall": null
+      },
+      "SourceRate": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 73,
+        "hits": 8,
+        "top_hits": 6,
+        "top_slots": 111,
+        "mean_day_ap": 0.13081239587587032,
+        "ap_days": 5,
+        "precision": 0.1095890410958904,
+        "recall": 0.09302325581395349,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          7,
+          0
+        ]
+      },
+      "SyntheticML": {
+        "n": 3253,
+        "positives": 86,
+        "reviews": 98,
+        "hits": 8,
+        "top_hits": 6,
+        "top_slots": 111,
+        "mean_day_ap": 0.10390979730852398,
+        "ap_days": 5,
+        "precision": 0.08163265306122448,
+        "recall": 0.09302325581395349,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          5,
+          1
+        ]
+      }
+    }
+  },
+  "Boiko_downstream": {
+    "sessions": 137506,
+    "active_days": 11,
+    "warmup_days": 4,
+    "fit": 1433,
+    "fit_positives": 10,
+    "eligible": 4689,
+    "models": {
+      "Adaptive": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": 62,
+        "hits": 5,
+        "top_hits": 2,
+        "top_slots": 111,
+        "mean_day_ap": 0.3581725236161782,
+        "ap_days": 4,
+        "precision": 0.08064516129032258,
+        "recall": 0.8333333333333334,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          7,
+          0
+        ]
+      },
+      "FIFO": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": 111,
+        "hits": 4,
+        "top_hits": 4,
+        "top_slots": 111,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": 0.036036036036036036,
+        "recall": 0.6666666666666666,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          6,
+          0
+        ]
+      },
+      "Forest": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": 85,
+        "hits": 4,
+        "top_hits": 4,
+        "top_slots": 111,
+        "mean_day_ap": 0.36543481719363136,
+        "ap_days": 4,
+        "precision": 0.047058823529411764,
+        "recall": 0.6666666666666666,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          6,
+          0
+        ]
+      },
+      "Isolation": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": 66,
+        "hits": 4,
+        "top_hits": 2,
+        "top_slots": 111,
+        "mean_day_ap": 0.3389397206032138,
+        "ap_days": 4,
+        "precision": 0.06060606060606061,
+        "recall": 0.6666666666666666,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          6,
+          0
+        ]
+      },
+      "Logistic": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": 80,
+        "hits": 5,
+        "top_hits": 3,
+        "top_slots": 111,
+        "mean_day_ap": 0.3674932176053252,
+        "ap_days": 4,
+        "precision": 0.0625,
+        "recall": 0.8333333333333334,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          7,
+          0
+        ]
+      },
+      "Random": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": null,
+        "hits": null,
+        "top_hits": 1,
+        "top_slots": 111,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": null,
+        "recall": null
+      },
+      "SourceRate": {
+        "n": 3253,
+        "positives": 6,
+        "reviews": 62,
+        "hits": 5,
+        "top_hits": 2,
+        "top_slots": 111,
+        "mean_day_ap": 0.3554192248178097,
+        "ap_days": 4,
+        "precision": 0.08064516129032258,
+        "recall": 0.8333333333333334,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          7,
+          0
+        ]
+      }
+    }
+  },
+  "Seagull_engagement": {
+    "sessions": 104999,
+    "active_days": 177,
+    "warmup_days": 54,
+    "fit": 19927,
+    "fit_positives": 1941,
+    "eligible": 58330,
+    "models": {
+      "Adaptive": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 1824,
+        "hits": 855,
+        "top_hits": 985,
+        "top_slots": 2432,
+        "mean_day_ap": 0.6645855301748772,
+        "ap_days": 122,
+        "precision": 0.46875,
+        "recall": 0.2048885693745507,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          123,
+          0
+        ]
+      },
+      "FIFO": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 2432,
+        "hits": 261,
+        "top_hits": 261,
+        "top_slots": 2432,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": 0.10731907894736842,
+        "recall": 0.0625449317038102,
+        "adaptive_day_wins_ties_losses": [
+          106,
+          9,
+          8
+        ]
+      },
+      "Forest": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 1957,
+        "hits": 824,
+        "top_hits": 913,
+        "top_slots": 2432,
+        "mean_day_ap": 0.6757553689617819,
+        "ap_days": 122,
+        "precision": 0.42105263157894735,
+        "recall": 0.1974598610112629,
+        "adaptive_day_wins_ties_losses": [
+          35,
+          48,
+          40
+        ]
+      },
+      "Isolation": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 2025,
+        "hits": 538,
+        "top_hits": 602,
+        "top_slots": 2432,
+        "mean_day_ap": 0.3843592398346166,
+        "ap_days": 122,
+        "precision": 0.26567901234567903,
+        "recall": 0.12892403546609155,
+        "adaptive_day_wins_ties_losses": [
+          90,
+          26,
+          7
+        ]
+      },
+      "Logistic": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 1887,
+        "hits": 878,
+        "top_hits": 976,
+        "top_slots": 2432,
+        "mean_day_ap": 0.6970391837554164,
+        "ap_days": 122,
+        "precision": 0.4652888182299947,
+        "recall": 0.2104001917086029,
+        "adaptive_day_wins_ties_losses": [
+          23,
+          52,
+          48
+        ]
+      },
+      "Random": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": null,
+        "hits": null,
+        "top_hits": 198,
+        "top_slots": 2432,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": null,
+        "recall": null
+      },
+      "SourceRate": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 1821,
+        "hits": 839,
+        "top_hits": 969,
+        "top_slots": 2432,
+        "mean_day_ap": 0.6473264616807414,
+        "ap_days": 122,
+        "precision": 0.46073585941790224,
+        "recall": 0.20105439731607955,
+        "adaptive_day_wins_ties_losses": [
+          19,
+          92,
+          12
+        ]
+      },
+      "SyntheticML": {
+        "n": 38403,
+        "positives": 4173,
+        "reviews": 2080,
+        "hits": 564,
+        "top_hits": 666,
+        "top_slots": 2432,
+        "mean_day_ap": 0.3494874988740904,
+        "ap_days": 122,
+        "precision": 0.27115384615384613,
+        "recall": 0.13515456506110712,
+        "adaptive_day_wins_ties_losses": [
+          78,
+          27,
+          18
+        ]
+      }
+    }
+  },
+  "CyberLab_engagement": {
+    "sessions": 695992,
+    "active_days": 7,
+    "warmup_days": 3,
+    "fit": 215390,
+    "fit_positives": 24450,
+    "eligible": 655217,
+    "models": {
+      "Adaptive": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 78,
+        "top_hits": 80,
+        "top_slots": 80,
+        "mean_day_ap": 0.594033723779106,
+        "ap_days": 4,
+        "precision": 0.975,
+        "recall": 0.001673496535003969,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          4,
+          0
+        ]
+      },
+      "FIFO": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 10,
+        "top_hits": 10,
+        "top_slots": 80,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": 0.125,
+        "recall": 0.0002145508378210217,
+        "adaptive_day_wins_ties_losses": [
+          4,
+          0,
+          0
+        ]
+      },
+      "Forest": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 69,
+        "top_hits": 80,
+        "top_slots": 80,
+        "mean_day_ap": 0.5914216199441484,
+        "ap_days": 4,
+        "precision": 0.8625,
+        "recall": 0.0014804007809650496,
+        "adaptive_day_wins_ties_losses": [
+          3,
+          1,
+          0
+        ]
+      },
+      "Isolation": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 66,
+        "top_hits": 67,
+        "top_slots": 80,
+        "mean_day_ap": 0.3624646438747977,
+        "ap_days": 4,
+        "precision": 0.825,
+        "recall": 0.0014160355296187431,
+        "adaptive_day_wins_ties_losses": [
+          3,
+          1,
+          0
+        ]
+      },
+      "Logistic": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 73,
+        "top_hits": 74,
+        "top_slots": 80,
+        "mean_day_ap": 0.590117898571352,
+        "ap_days": 4,
+        "precision": 0.9125,
+        "recall": 0.0015662211160934584,
+        "adaptive_day_wins_ties_losses": [
+          3,
+          1,
+          0
+        ]
+      },
+      "Random": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": null,
+        "hits": null,
+        "top_hits": 16,
+        "top_slots": 80,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": null,
+        "recall": null
+      },
+      "SourceRate": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 80,
+        "top_hits": 80,
+        "top_slots": 80,
+        "mean_day_ap": 0.5415046885809136,
+        "ap_days": 4,
+        "precision": 1.0,
+        "recall": 0.0017164067025681735,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          3,
+          1
+        ]
+      },
+      "SyntheticML": {
+        "n": 439780,
+        "positives": 46609,
+        "reviews": 80,
+        "hits": 7,
+        "top_hits": 12,
+        "top_slots": 80,
+        "mean_day_ap": 0.12200185729331713,
+        "ap_days": 4,
+        "precision": 0.0875,
+        "recall": 0.00015018558647471517,
+        "adaptive_day_wins_ties_losses": [
+          4,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "CyberLab_downstream": {
+    "sessions": 695992,
+    "active_days": 7,
+    "warmup_days": 3,
+    "fit": 215390,
+    "fit_positives": 19170,
+    "eligible": 655217,
+    "models": {
+      "Adaptive": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": 80,
+        "hits": 74,
+        "top_hits": 76,
+        "top_slots": 80,
+        "mean_day_ap": 0.42966166571697106,
+        "ap_days": 4,
+        "precision": 0.925,
+        "recall": 0.001887369924505203,
+        "adaptive_day_wins_ties_losses": [
+          0,
+          4,
+          0
+        ]
+      },
+      "FIFO": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": 80,
+        "hits": 9,
+        "top_hits": 9,
+        "top_slots": 80,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": 0.1125,
+        "recall": 0.00022954499081820036,
+        "adaptive_day_wins_ties_losses": [
+          4,
+          0,
+          0
+        ]
+      },
+      "Forest": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": 80,
+        "hits": 45,
+        "top_hits": 76,
+        "top_slots": 80,
+        "mean_day_ap": 0.4178883352876772,
+        "ap_days": 4,
+        "precision": 0.5625,
+        "recall": 0.0011477249540910019,
+        "adaptive_day_wins_ties_losses": [
+          4,
+          0,
+          0
+        ]
+      },
+      "Isolation": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": 80,
+        "hits": 26,
+        "top_hits": 26,
+        "top_slots": 80,
+        "mean_day_ap": 0.16769992395437255,
+        "ap_days": 4,
+        "precision": 0.325,
+        "recall": 0.000663129973474801,
+        "adaptive_day_wins_ties_losses": [
+          4,
+          0,
+          0
+        ]
+      },
+      "Logistic": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": 80,
+        "hits": 70,
+        "top_hits": 73,
+        "top_slots": 80,
+        "mean_day_ap": 0.4291125332039687,
+        "ap_days": 4,
+        "precision": 0.875,
+        "recall": 0.0017853499285860029,
+        "adaptive_day_wins_ties_losses": [
+          2,
+          1,
+          1
+        ]
+      },
+      "Random": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": null,
+        "hits": null,
+        "top_hits": 15,
+        "top_slots": 80,
+        "mean_day_ap": null,
+        "ap_days": 0,
+        "precision": null,
+        "recall": null
+      },
+      "SourceRate": {
+        "n": 439780,
+        "positives": 39208,
+        "reviews": 80,
+        "hits": 65,
+        "top_hits": 64,
+        "top_slots": 80,
+        "mean_day_ap": 0.3510304572566413,
+        "ap_days": 4,
+        "precision": 0.8125,
+        "recall": 0.0016578249336870027,
+        "adaptive_day_wins_ties_losses": [
+          1,
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

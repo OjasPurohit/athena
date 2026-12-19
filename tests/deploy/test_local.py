@@ -23,6 +23,9 @@ def test_demo_is_read_only_and_marked(tmp_path):
     with TestClient(local.application("demo",folder=tmp_path)) as client:
         result=client.get("/?json=1").json()
         assert result["source"]=="SYNTHETIC"
+        predictions=[r for r in result["rows"] if r["trained"] is not None]
+        assert len(predictions)==3
+        assert all(0<=r["adaptive"]<=1 and 0<=r["trained"]<=1 for r in predictions)
         assert (result["sessions"],result["sources"],result["alerts"])==(6,4,2)
         assert client.get("/v2/sessions").status_code==401
         token=(tmp_path/"read-token").read_text()

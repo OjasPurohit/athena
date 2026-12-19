@@ -1,0 +1,9 @@
+{
+  "seed": 19038,
+  "synthetic_holdout": 25000,
+  "positives": 3484,
+  "prevalence": 0.13936,
+  "average_precision": 0.2295727012752088,
+  "brier": 0.11651682956924193,
+  "constant_brier": 0.1199387904
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "record": 18088113,
+    "name": "cowrie.json.2025-05-04_2025-12-26.anon.tar",
+    "size": 86734336,
+    "checksum": "md5:3867f5fa8a223ef64739a0655bc26ac4"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-01.json.gz",
+    "size": 30187741,
+    "checksum": "md5:284c136939fb7f2713795420ad692c55"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-02.json.gz",
+    "size": 32514994,
+    "checksum": "md5:dd56353004a71d516ab6fdc09abbc8ca"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-03.json.gz",
+    "size": 31774366,
+    "checksum": "md5:5d4004e7450ad19f02f0436dbb23a13f"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-04.json.gz",
+    "size": 35187740,
+    "checksum": "md5:719d1bc93065eb37eed36c44a50a790c"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-05.json.gz",
+    "size": 38822918,
+    "checksum": "md5:4743a40baeaefa16de042be137b1f892"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-06.json.gz",
+    "size": 59532717,
+    "checksum": "md5:7ffddd031b8a504ffdfcc8a0d374a8e6"
+  },
+  {
+    "record": 3687527,
+    "name": "cyberlab_2019-09-07.json.gz",
+    "size": 55976924,
+    "checksum": "md5:ef8a42c7ebdd8dc65f004e8272d19a1b"
+  },
+  {
+    "record": 19731615,
+    "name": "ssh_honeypot_dataset.csv.v2.tar.gz",
+    "size": 7248592,
+    "checksum": "md5:d1ce5b9a0f9428b90b42d3d20360fd9a"
+  }
+]

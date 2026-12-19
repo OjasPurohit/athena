@@ -1,5 +1,7 @@
 # Project Athena research paper
 
+The [first-login study](field/README.md) extends this work with public honeypot traces. The paper below covers only the original synthetic experiment.
+
 The direct LaTeX source is Athena.tex. It is in the research directory. The compiled reading copy is Athena.pdf.
 
 ## Typesetting

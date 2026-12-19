@@ -63,8 +63,11 @@ class Store:
 
     def reset_engine(self):
         self.engine = None
+        self.shadow = None
         if self.research:
             from ml.triage.engine import Engine
+            from ml.triage.early import Shadow
+            self.shadow = Shadow()
             self.engine = Engine(self.key, external=os.getenv("ATHENA_DETECTORS")=="external")
 
     def digest(self, value):

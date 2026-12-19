@@ -1,4 +1,5 @@
 """Translate passive event observations into bounded, sanitized v2 updates."""
+from dataclasses import replace
 import asyncio
 import json
 import re
@@ -26,6 +27,10 @@ def prepare(store,sid,row,closed=False):
     r = store.engine.ingest(sid,dict(row,_fixture_end=closed),ts.timestamp())
     if r is None:
         return
+    if store.shadow is not None:
+        extra = store.shadow.observe(sid, address or store.digest("missing:"+sid), kind, ts.timestamp())
+        if extra:
+            r = replace(r, scores={**r.scores, **extra})
     return sid,r,ts,kind,address,command,eid
 
 

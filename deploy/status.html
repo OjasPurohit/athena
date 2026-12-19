@@ -23,6 +23,12 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <div class="controls" id="controls"><button id="play">Play</button><input type="range" aria-label="Event number" id="slider" min="0" value="0"><span id="count"></span><select aria-label="Playback rate" id="rate"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <div class="line"><h2>Highest priorities</h2><span id="kind"></span></div>
 <table><thead><tr><th>Session</th><th>Events</th><th>Priority</th><th>First flag</th><th>State</th></tr></thead><tbody></tbody></table>
+<section id="early" hidden>
+<h2>First-login predictions</h2>
+<small>Experimental scores for a repeat login or further activity within 60 seconds. These scores do not change flags.</small>
+<small id="timing"></small>
+<table><thead><tr><th>Session</th><th>Adaptive</th><th>Synthetic ML</th></tr></thead><tbody id="predictions"></tbody></table>
+</section>
 <footer id="footer"></footer>
 <script>
 const frames=__FRAMES__,el=id=>document.getElementById(id);
@@ -43,6 +49,14 @@ for(const r of f.rows){
 const row=body.insertRow();row.insertCell().textContent=r.id;row.insertCell().textContent=r.events;
 const cell=row.insertCell(),bar=document.createElement('i'),fill=document.createElement('span');fill.style.width=(100*r.priority)+'%';bar.append(fill);cell.append(bar,r.priority.toFixed(3));
 row.insertCell().textContent=r.flag===null?'—':'Event '+r.flag;row.insertCell().textContent=r.state}
+const predictions=el('predictions');predictions.replaceChildren();
+for(const item of f.rows){
+ if(item.adaptive==null||item.trained==null)continue;
+ const detail=predictions.insertRow();
+ for(const val of [item.id,item.adaptive.toFixed(3),item.trained.toFixed(3)])detail.insertCell().textContent=val;
+}
+el('early').hidden=predictions.rows.length===0;
+el('timing').textContent=f.mode==='demo'?' Demo connection delays are simulated.':'';
 el('footer').textContent=f.source==='SYNTHETIC'?'Generated locally from inert fixtures. No network traffic was sent to a honeypot.':live?'Last event age '+(f.lag_seconds===null?'unknown':f.lag_seconds+' s')+' · '+f.disk_free_gib+' GiB free':'Local access only. Session identifiers are pseudonymous.';
 }
 function stop(){clearTimeout(timer);timer=null;el('play').textContent='Play'}
